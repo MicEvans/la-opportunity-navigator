@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School Social Worker Workspace – LA Opportunity Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="school">
+
+<div class="crisis" role="region" aria-label="Student safety">
+  <div class="wrap">
+    <span><b>Student in immediate danger?</b> Call 911, then follow your district's crisis and mandated-reporting protocol.</span>
+    <span>Crisis line: <a href="tel:988">988</a> · Resources: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="LA Opportunity Navigator home">
+      <span class="logo-mark" aria-hidden="true">ON</span>
+      <span>School Social Work Workspace</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#school-resources" aria-current="page">Resources</a>
+      <a href="#basic-needs">Basic needs</a>
+      <a href="#handoff">Handoffs</a>
+      <a href="#privacy" class="keep">Privacy</a>
+    </nav>
+    <button class="lang" type="button" aria-label="Change language">EN / ES</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- INTRO -->
+  <section style="padding-bottom:16px">
+    <div class="wrap">
+      <p class="eyebrow">For school social workers</p>
+      <h1>Connect students to help, without losing time in class.</h1>
+      <p class="muted" style="font-size:18px;max-width:720px">Find mental health, housing, food, transit, and work-and-school programs for students and families. Share a list or hand off to a Navigator in one step.</p>
+    </div>
+  </section>
+
+  <!-- NOTICE -->
+  <section style="padding-top:8px;padding-bottom:8px">
+    <div class="wrap">
+      <div class="notice">
+        <b>Keep student records out of this tool.</b> Use a student ID or first initial only. Don't enter education records. Share with a family or a Navigator only with written consent. Check your district policy and FERPA guidance before sharing.
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHOOL RESOURCE FINDER -->
+  <section id="school-resources" aria-labelledby="sr-h">
+    <div class="wrap">
+      <p class="eyebrow">Find resources</p>
+      <h2 id="sr-h">Programs by need</h2>
+      <div class="filters" role="search">
+        <label class="sr-only" for="s-q">Search programs</label>
+        <input id="s-q" class="field" data-filter="q" type="search" placeholder="Search, e.g. counseling">
+        <label class="sr-only" for="s-need">Need</label>
+        <select id="s-need" class="field" data-filter="need">
+          <option value="">All needs</option>
+          <option value="Mental health">Mental health</option>
+          <option value="Housing">Housing</option>
+          <option value="Food">Food</option>
+          <option value="Transportation">Rides &amp; transit</option>
+          <option value="Workforce">Jobs &amp; school</option>
+        </select>
+        <label class="sr-only" for="s-age">Age</label>
+        <select id="s-age" class="field" data-filter="age">
+          <option value="">Any age</option>
+          <option value="17">Under 18</option>
+          <option value="18">18 to 24</option>
+        </select>
+        <label class="sr-only" for="s-zip">ZIP code</label>
+        <input id="s-zip" class="field" data-filter="zip" type="text" inputmode="numeric" maxlength="5" placeholder="School ZIP code">
+        <label style="display:flex;align-items:center;gap:8px;font-size:15px">
+          <input type="checkbox" data-filter="free"> Free only
+        </label>
+      </div>
+
+      <div class="notice" data-status hidden style="margin-bottom:12px"></div>
+      <div class="results" data-results></div>
+    </div>
+  </section>
+
+  <!-- BASIC NEEDS -->
+  <section id="basic-needs" class="staff-band" aria-labelledby="bn-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Basic needs</p>
+        <h2 id="bn-h">Food and essentials for students and families</h2>
+        <p class="muted">Quick links families can use without a school referral. Add programs from the list above, then print the family list.</p>
+        <ul style="padding-left:18px">
+          <li style="margin-bottom:8px"><b>Food pantries near the school</b>: updated hours and walk-in info</li>
+          <li style="margin-bottom:8px"><b>CalFresh (food benefits)</b>: how to apply and what documents to bring</li>
+          <li style="margin-bottom:8px"><b>Free meals</b>: school and community meal sites</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Family list</h3>
+        <p class="muted" style="font-size:14px">Plain language, one page. Nothing about the student is stored.</p>
+        <ol data-list style="padding-left:18px;margin:8px 0 14px"></ol>
+        <div class="row" style="margin-top:0">
+          <button class="btn btn-primary btn-sm" type="button" data-print>Print family list</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDOFF -->
+  <section id="handoff" aria-labelledby="ho-h">
+    <div class="wrap split">
+      <div class="card">
+        <p class="eyebrow">Warm handoff</p>
+        <h2 id="ho-h" style="font-size:24px">Request a Navigator</h2>
+        <p class="muted" style="font-size:14px">A DreamFreeNow Navigator will contact the student or family and make the introduction. Use this when a student needs more than a list.</p>
+        <label for="student" style="font-size:14px;font-weight:600">Student ID or initial</label>
+        <input id="student" class="field" type="text" placeholder="e.g. 4821 or J.R." style="margin:6px 0 12px">
+        <label for="why" style="font-size:14px;font-weight:600">Reason</label>
+        <select id="why" class="field" style="margin:6px 0 12px">
+          <option>Multiple needs (housing, food, job)</option>
+          <option>Student asked for help</option>
+          <option>Family can't reach a program</option>
+          <option>Referral not followed up</option>
+          <option>Other</option>
+        </select>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:14px">
+          <input type="checkbox" style="margin-top:4px"> <span>Written consent from student or guardian is on file.</span>
+        </label>
+        <button class="btn btn-accent" type="button" style="width:100%">Send handoff</button>
+      </div>
+
+      <div class="card">
+        <p class="eyebrow">Your handoffs</p>
+        <h3>Recent requests</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Student</th><th>Reason</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>4821</td><td>Multiple needs</td><td><span class="pill urgent">Navigator assigned</span></td></tr>
+              <tr><td>J.R.</td><td>Asked for help</td><td><span class="pill plan">Connected</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted" style="font-size:13px;margin-top:8px">Rows are examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="privacy" aria-labelledby="pv-h" style="padding-top:8px">
+    <div class="wrap card">
+      <p class="eyebrow">Privacy and records</p>
+      <h2 id="pv-h" style="font-size:22px">What this tool does and doesn't store</h2>
+      <ul style="padding-left:18px;margin:8px 0 0">
+        <li>Student names and education records are not entered here.</li>
+        <li>Family lists go out only after consent is confirmed.</li>
+        <li>Report a safety or mandated-reporting concern through your district process, not this tool.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<!-- Print-only family list -->
+<div class="print-area">
+  <h1>Resources for your family</h1>
+  <p>Emergency 911 · Crisis 988 · Resources 211</p>
+  <ol data-print-list></ol>
+  <p>Call to confirm hours and eligibility before you go.</p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© LA Opportunity Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="#">Privacy</a> · <a href="#">Accessibility</a> · <a href="index.html">Switch audience</a></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/listings.js"></script>
+</body>
+</html>

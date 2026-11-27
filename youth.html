@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Help – LA Opportunity Navigator (Youth)</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="youth">
+
+<div class="crisis" role="region" aria-label="Crisis help">
+  <div class="wrap">
+    <span>In danger or thinking about ending your life? Get help now.</span>
+    <span>Call or text <a href="tel:988">988</a> &nbsp;·&nbsp; Emergency <a href="tel:911">911</a> &nbsp;·&nbsp; Food, shelter, rides: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="LA Opportunity Navigator home">
+      <span class="logo-mark" aria-hidden="true">ON</span>
+      <span>LA Opportunity Navigator</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#needs" aria-current="page">Find help</a>
+      <a href="#text">Text us</a>
+      <a href="#navigator">Talk to a person</a>
+      <a href="#about" class="keep">About</a>
+    </nav>
+    <button class="lang" type="button" aria-label="Change language">EN / ES</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO: plain language, one clear action -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">Free · Private · LA County</p>
+        <h1>Need help? Start here.</h1>
+        <p class="muted" style="font-size:18px">Food, a place to stay, a ride, someone to talk to, or a job and school. Tell us what's going on and we'll show you places that can help.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#needs">Find help now</a>
+          <a class="btn btn-ghost" href="#text">Text us instead</a>
+        </div>
+        <p class="hint muted">No sign-up. You can stop any time. You can also ask for a real person.</p>
+      </div>
+
+      <!-- Phone preview -->
+      <div class="phone" aria-label="Example text conversation">
+        <div class="screen">
+          <div class="screen-head">
+            <div class="avatar" aria-hidden="true">ON</div>
+            <div>
+              <strong>LA Navigator</strong>
+              <small>Text · Reply STOP to end</small>
+            </div>
+          </div>
+          <div class="thread">
+            <div class="bubble bot">Hi, this is LA Navigator. It's free and private. What's the most urgent thing right now?</div>
+            <div class="quick"><span class="chip">Food</span><span class="chip">Place to stay</span><span class="chip">Ride</span></div>
+            <div class="bubble me">Food</div>
+            <div class="bubble bot">Got it. What ZIP code are you in?</div>
+            <div class="bubble me">91331</div>
+            <div class="match"><b>Free groceries · Pacoima</b>Pick up food, no ID needed. Call to confirm hours.</div>
+            <div class="match" style="border-left-color:var(--food)"><b>Food benefits (CalFresh)</b>Apply online in about 15 minutes.</div>
+            <div class="quick"><span class="chip">MORE</span><span class="chip">TALK TO SOMEONE</span></div>
+          </div>
+          <div class="composer">Text a message…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEEDS: picking a card sets the need filter below -->
+  <section id="needs" aria-labelledby="needs-h">
+    <div class="wrap">
+      <p class="eyebrow">Step 1</p>
+      <h2 id="needs-h">What do you need help with?</h2>
+      <p class="muted">Pick one or more. We'll start with what's most urgent.</p>
+
+      <div class="needs" style="margin-top:18px">
+        <a class="need" href="#results" data-need-pick="Food" style="--c:var(--food)">
+          <span class="icon" aria-hidden="true">🍎</span>
+          <strong>Food</strong>
+          <small>Groceries, meals, food benefits</small>
+        </a>
+        <a class="need" href="#results" data-need-pick="Housing" style="--c:var(--housing)">
+          <span class="icon" aria-hidden="true">🏠</span>
+          <strong>Housing</strong>
+          <small>Shelter, a place to stay, rent help</small>
+        </a>
+        <a class="need" href="#results" data-need-pick="Mental health" style="--c:var(--mental)">
+          <span class="icon" aria-hidden="true">💬</span>
+          <strong>Mental health</strong>
+          <small>Counseling, support, someone to talk to</small>
+        </a>
+        <a class="need" href="#results" data-need-pick="Transportation" style="--c:var(--transport)">
+          <span class="icon" aria-hidden="true">🚌</span>
+          <strong>Rides &amp; transit</strong>
+          <small>Bus and train passes, ride help</small>
+        </a>
+        <a class="need" href="#results" data-need-pick="Workforce" style="--c:var(--workforce)">
+          <span class="icon" aria-hidden="true">💼</span>
+          <strong>Jobs &amp; school</strong>
+          <small>Job training, paid work, GED, college</small>
+        </a>
+      </div>
+
+      <div class="triage">
+        <div class="tri now"><b>Need something today?</b><br>We'll show what's open now.</div>
+        <div class="tri"><b>Planning ahead?</b><br>See training, school, and work options.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Four steps, usually under 5 minutes</h2>
+      <ol class="steps">
+        <li><h3>Tell us what's going on</h3><p class="muted">Pick a need, your age, and your area. Skip anything you don't want to share.</p></li>
+        <li><h3>See options that fit</h3><p class="muted">Up to 3 at a time. Free options show first.</p></li>
+        <li><h3>Check the details</h3><p class="muted">Each one shows where the info came from and when it was checked. Call to confirm.</p></li>
+        <li><h3>Get a warm handoff</h3><p class="muted">Want a person? A DreamFreeNow Navigator texts you and makes the connection. You won't have to repeat your story.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MATCHED RESULTS (filled from the Google Sheet by js/listings.js) -->
+  <section id="results" aria-labelledby="res-h">
+    <div class="wrap">
+      <p class="eyebrow">Step 2</p>
+      <h2 id="res-h">Options that may fit you</h2>
+      <p class="muted">Based on what you picked. Always call to confirm hours and eligibility.</p>
+
+      <div class="filters" role="search" aria-label="Narrow your results">
+        <label class="sr-only" for="f-need">Need</label>
+        <select id="f-need" class="field" data-filter="need">
+          <option value="">All needs</option>
+          <option value="Food">Food</option>
+          <option value="Housing">Housing</option>
+          <option value="Mental health">Mental health</option>
+          <option value="Transportation">Rides &amp; transit</option>
+          <option value="Workforce">Jobs &amp; school</option>
+        </select>
+        <label class="sr-only" for="f-age">Your age</label>
+        <select id="f-age" class="field" data-filter="age">
+          <option value="">Any age</option>
+          <option value="17">Under 18</option>
+          <option value="18">18 to 24</option>
+          <option value="25">25 and over</option>
+        </select>
+        <label class="sr-only" for="f-zip">ZIP code</label>
+        <input id="f-zip" class="field" data-filter="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Your ZIP code">
+        <label style="display:flex;align-items:center;gap:8px;font-size:15px">
+          <input type="checkbox" data-filter="free"> Free only
+        </label>
+      </div>
+
+      <div class="notice" data-status hidden style="margin-bottom:12px"></div>
+      <div class="results" data-results style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- TEXT SIGN-UP -->
+  <section id="text" aria-labelledby="text-h" class="staff-band">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Text us</p>
+        <h2 id="text-h">Get help by text</h2>
+        <p class="muted">No app needed. Save our number and text when you're ready.</p>
+        <p style="font-size:24px;font-weight:800;color:var(--brand);margin:12px 0">Text “HELP” to <span data-sms>[SMS number]</span></p>
+        <p class="muted" style="font-size:14px">By texting, you agree to get messages about services you asked for. Message and data rates may apply. Reply STOP to end or HELP for help. This is not a crisis line.</p>
+      </div>
+      <form class="card" onsubmit="return false" aria-label="Text signup">
+        <h3>Want a reminder text later?</h3>
+        <label for="phone" class="muted" style="font-size:14px">Mobile number (optional)</label>
+        <input id="phone" class="field" type="tel" placeholder="(___) ___-____" style="margin:6px 0 12px">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:14px">
+          <input type="checkbox" style="margin-top:4px"> <span>Yes, text me reminders about these services. Not required to use this site.</span>
+        </label>
+        <button class="btn btn-primary" type="submit" style="width:100%">Send me reminders</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- NAVIGATOR -->
+  <section id="navigator" aria-labelledby="nav-h">
+    <div class="wrap">
+      <div class="card navigator">
+        <div class="person" aria-hidden="true">DF</div>
+        <div>
+          <p class="eyebrow">Talk to a real person</p>
+          <h2 id="nav-h" style="font-size:24px">A Navigator can help you pick the next step</h2>
+          <p class="muted" style="margin:0">A DreamFreeNow Navigator will text you back and help you choose. They can also make the introduction for you.</p>
+          <p class="status" style="margin:8px 0 0"><span class="dot" aria-hidden="true"></span> Navigators available Mon–Fri, 9am–5pm</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <a class="btn btn-accent" href="#text">Ask for a Navigator</a>
+          <small class="muted">After hours? We'll text you the next morning.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap card">
+      <p class="eyebrow">Your privacy</p>
+      <h2 id="about-h" style="font-size:24px">What we ask, and what we don't</h2>
+      <ul style="padding-left:18px;margin:8px 0 0">
+        <li>We don't ask for your legal name, immigration status, or school records to start.</li>
+        <li>You choose what to share. Skipping a question is fine.</li>
+        <li>Saved programs stay on this device only.</li>
+        <li>In danger? Call 911. For crisis support, call or text 988.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© LA Opportunity Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="#">Privacy</a> · <a href="#">Accessibility</a> · <a href="#">Report a problem</a> · <a href="index.html">Switch audience</a></span>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/listings.js"></script>
+</body>
+</html>
