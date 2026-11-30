@@ -4,9 +4,9 @@
 
 /* Demo banner: shown on every page until the listings are verified */
 .demo-banner {
-  background: #fde7c2;
-  color: #3d2600;
-  border-bottom: 2px solid #f2a541;
+  background: #ededff;
+  color: #1e1b4b;
+  border-bottom: 2px solid #4338ca;
   padding: 10px 16px;
   font-size: 14px;
   font-weight: 600;
