@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigator Dashboard – LA Opportunity Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="navigator">
+
+<div class="demo-banner" role="status">DEMO: Sample caseload data only. In the live version, Navigators sign in and see only their own caseload.</div>
+
+<div class="crisis" role="region" aria-label="Crisis protocol">
+  <div class="wrap">
+    <span><b>Youth in immediate danger?</b> Call 911, then follow your agency protocol. Crisis line: 988.</span>
+    <span>Resource line: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="LA Opportunity Navigator home">
+      <span class="logo-mark" aria-hidden="true">ON</span>
+      <span>Navigator Dashboard</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#caseload" aria-current="page">My caseload</a>
+      <a href="#queue">Handoff queue</a>
+      <a href="#partners">Partners</a>
+      <a href="#checklist" class="keep">Checklist</a>
+    </nav>
+    <button class="lang" type="button" aria-label="Change language">EN / ES</button>
+  </div>
+</header>
+
+<main>
+
+  <section style="padding-bottom:20px">
+    <div class="wrap">
+      <span class="eyebrow">For Opportunity Navigators</span>
+      <h1>Good morning. Here's who needs you today.</h1>
+      <p class="muted" style="font-size:19px;max-width:720px">Youth are listed by client ID only. Start with the ones marked "Needs today."</p>
+    </div>
+  </section>
+
+  <!-- SUMMARY TILES -->
+  <section style="padding-top:0">
+    <div class="wrap tiles">
+      <div class="tile" style="--c:var(--brand)"><span class="muted">My caseload</span><b>12</b><span class="muted">active youth</span></div>
+      <div class="tile" style="--c:var(--crisis)"><span class="muted">Needs today</span><b>2</b><span class="muted">urgent follow-ups</span></div>
+      <div class="tile" style="--c:var(--sun)"><span class="muted">Waiting for handoff</span><b>3</b><span class="muted">to accept</span></div>
+      <div class="tile" style="--c:var(--mental)"><span class="muted">Connected this week</span><b>7</b><span class="muted">youth to a partner</span></div>
+    </div>
+  </section>
+
+  <!-- CASELOAD -->
+  <section id="caseload" aria-labelledby="cl-h" style="padding-top:8px">
+    <div class="wrap">
+      <span class="eyebrow">My caseload</span>
+      <h2 id="cl-h">Youth I'm supporting</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Client ID</th><th>Main need</th><th>Status</th><th>Next step</th><th>Partner</th><th>Last contact</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>NV-2041</b></td><td>Housing</td><td><span class="pill crisis">Needs today</span></td><td>Confirm shelter bed, then warm intro</td><td>Youth shelter partner</td><td>Today, 8:40am</td></tr>
+            <tr><td><b>NV-2017</b></td><td>Food and transit</td><td><span class="pill urgent">Waiting on partner</span></td><td>Partner to call back by Friday</td><td>CalFresh help desk</td><td>Yesterday</td></tr>
+            <tr><td><b>NV-1984</b></td><td>GED and job training</td><td><span class="pill plan">Planning</span></td><td>Send intro to training site</td><td>YouthSource center</td><td>Nov 26</td></tr>
+            <tr><td><b>NV-1962</b></td><td>Counseling</td><td><span class="pill done">Connected</span></td><td>Check in next week</td><td>Community clinic</td><td>Nov 25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:14px;margin-top:8px">Sample rows. Real rows come from the handoff system, not typed in.</p>
+    </div>
+  </section>
+
+  <!-- HANDOFF QUEUE -->
+  <section id="queue" class="staff-band" aria-labelledby="q-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Warm handoffs</span>
+        <h2 id="q-h">Requests from case managers and schools</h2>
+        <p class="muted">Accept a request to take the youth onto your caseload. Consent must be on file before you contact the youth.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Client ID</th><th>Requested by</th><th>Priority</th><th>Reason</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>NV-2063</b></td><td>Case manager</td><td><span class="pill crisis">Crisis</span></td><td>No safe place tonight</td><td><button class="btn btn-accent btn-sm" type="button">Accept</button></td></tr>
+              <tr><td><b>NV-2055</b></td><td>School social worker</td><td><span class="pill urgent">Urgent</span></td><td>Multiple needs</td><td><button class="btn btn-accent btn-sm" type="button">Accept</button></td></tr>
+              <tr><td><b>NV-2049</b></td><td>Youth request</td><td><span class="pill plan">Routine</span></td><td>Asked for a job</td><td><button class="btn btn-ghost btn-sm" type="button">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card" id="checklist">
+        <span class="eyebrow">Warm handoff checklist</span>
+        <h3>Before you introduce a youth to a partner</h3>
+        <ol style="padding-left:20px;margin:10px 0 16px">
+          <li style="margin-bottom:8px">Consent to share is on file for this youth.</li>
+          <li style="margin-bottom:8px">You've confirmed the partner has the service and can see the youth this week.</li>
+          <li style="margin-bottom:8px">You've told the youth who will contact them, when, and what to bring.</li>
+          <li style="margin-bottom:8px">Introduction is sent (call, email, or text in the same thread).</li>
+          <li>You've marked the youth "Connected" or set a follow-up date.</li>
+        </ol>
+        <button class="btn btn-primary btn-sm" type="button">Save checklist</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" aria-labelledby="p-h">
+    <div class="wrap">
+      <span class="eyebrow">Partners</span>
+      <h2 id="p-h">Who you can introduce youth to</h2>
+      <p class="muted">Partners come from the same listings as the youth search. Confirm capacity before each introduction.</p>
+      <div class="results" style="margin-top:18px">
+        <article class="card res" style="--c:var(--housing)">
+          <h3>Youth shelter partner</h3>
+          <p class="muted" style="margin:0">Emergency beds for young adults 18 to 24. Call first to check availability.</p>
+          <div class="tags"><span class="tag" style="--c:var(--housing)">Housing</span><span class="tag" style="--c:var(--housing)">Needs today</span></div>
+          <div class="row"><button class="btn btn-accent btn-sm" type="button">Start warm intro</button></div>
+        </article>
+        <article class="card res" style="--c:var(--food)">
+          <h3>CalFresh help desk</h3>
+          <p class="muted" style="margin:0">Help applying for food benefits. Bring ID and proof of income if you have them.</p>
+          <div class="tags"><span class="tag" style="--c:var(--food)">Food</span><span class="tag" style="--c:var(--food)">Free</span></div>
+          <div class="row"><button class="btn btn-accent btn-sm" type="button">Start warm intro</button></div>
+        </article>
+        <article class="card res" style="--c:var(--workforce)">
+          <h3>YouthSource center</h3>
+          <p class="muted" style="margin:0">GED, paid work experience, and job training for ages 16 to 24.</p>
+          <div class="tags"><span class="tag" style="--c:var(--workforce)">Jobs &amp; school</span><span class="tag" style="--c:var(--workforce)">Paid</span></div>
+          <div class="row"><button class="btn btn-accent btn-sm" type="button">Start warm intro</button></div>
+        </article>
+        <article class="card res" style="--c:var(--mental)">
+          <h3>Community clinic</h3>
+          <p class="muted" style="margin:0">Free counseling for ages 12 to 24. Walk-in and referral options.</p>
+          <div class="tags"><span class="tag" style="--c:var(--mental)">Mental health</span><span class="tag" style="--c:var(--mental)">Free</span></div>
+          <div class="row"><button class="btn btn-accent btn-sm" type="button">Start warm intro</button></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© LA Opportunity Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="index.html">Switch audience</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

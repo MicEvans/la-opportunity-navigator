@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LA Opportunity Navigator – Choose your page</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 
@@ -13,7 +14,7 @@
 <div class="crisis" role="region" aria-label="Crisis help">
   <div class="wrap">
     <span>In danger or thinking about ending your life? Get help now.</span>
-    <span>Call or text <a href="#">988</a> &nbsp;·&nbsp; Emergency <a href="#">911</a> &nbsp;·&nbsp; Food, shelter, rides: <a href="#">211</a></span>
+    <span>Call or text <a href="tel:988">988</a> &nbsp;·&nbsp; Emergency <a href="tel:911">911</a> &nbsp;·&nbsp; Food, shelter, rides: <a href="tel:211">211</a></span>
   </div>
 </div>
 
@@ -28,31 +29,36 @@
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:16px">
+  <section class="hero" style="padding-bottom:20px">
     <div class="wrap">
-      <p class="eyebrow">Free · Private · LA County</p>
-      <h1>Who are you?</h1>
-      <p class="muted" style="font-size:18px;max-width:680px">Pick the page that fits you. Each one is built for a different need.</p>
+      <span class="eyebrow">Free · Private · LA County</span>
+      <h1>Let's find your next step.</h1>
+      <p class="lead">Pick the page that fits you. Each one is built for a different kind of help.</p>
     </div>
   </section>
 
   <section style="padding-top:8px">
     <div class="wrap">
-      <div class="needs" style="grid-template-columns:repeat(3,1fr)">
-        <a class="need" href="youth.html" style="--c:var(--accent); min-height:220px">
+      <div class="needs" style="grid-template-columns:repeat(2,1fr)">
+        <a class="need" href="youth.html" style="--c:var(--food); min-height:230px">
           <span class="icon" aria-hidden="true">🙋</span>
-          <strong style="font-size:18px">I need help</strong>
+          <strong style="font-size:22px">I need help</strong>
           <small>For young people 16 to 24. Find food, housing, rides, counseling, or a job and school. Plain language, text or web.</small>
         </a>
-        <a class="need" href="case-manager.html" style="--c:var(--workforce); min-height:220px">
+        <a class="need" href="case-manager.html" style="--c:var(--workforce); min-height:230px">
           <span class="icon" aria-hidden="true">🗂️</span>
-          <strong style="font-size:18px">I'm a case manager</strong>
+          <strong style="font-size:22px">I'm a case manager</strong>
           <small>Search verified programs, build referral lists, and request a Navigator handoff for your caseload.</small>
         </a>
-        <a class="need" href="school-social-worker.html" style="--c:var(--mental); min-height:220px">
+        <a class="need" href="school-social-worker.html" style="--c:var(--mental); min-height:230px">
           <span class="icon" aria-hidden="true">🏫</span>
-          <strong style="font-size:18px">I'm a school social worker</strong>
+          <strong style="font-size:22px">I'm a school social worker</strong>
           <small>Find campus-based resources, share family lists with consent, and hand off students to a Navigator.</small>
+        </a>
+        <a class="need" href="navigator.html" style="--c:var(--brand); min-height:230px">
+          <span class="icon" aria-hidden="true">🧭</span>
+          <strong style="font-size:22px">I'm an Opportunity Navigator</strong>
+          <small>See your caseload, accept warm handoffs, and connect youth with partners.</small>
         </a>
       </div>
     </div>
@@ -62,7 +68,7 @@
 <footer>
   <div class="wrap">
     <span>© LA Opportunity Navigator · A DreamFreeNow partner tool</span>
-    <span>Mockup. Listings are examples until the database is connected.</span>
+    <span>Demo. Listings are examples until verified.</span>
   </div>
 </footer>
 
