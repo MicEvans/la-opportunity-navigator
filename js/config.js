@@ -4,7 +4,7 @@
 window.NAV_CONFIG = {
   // Google Sheet > File > Share > Publish to web > CSV (for the listings tab).
   // Leave empty until the sheet is ready. While empty, the site shows the sample data.
-  sheetCsvUrl: "",
+  sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTWfnEt_Ry_uU_3tYqxGQyJyoidKo4XdyZ3x-AYGwcX4R90j0HWU8XzoNCWkK-2z9GqTLmiyqTA96q_/pub?gid=0&single=true&output=csv",
 
   // Sample rows, used only while sheetCsvUrl is empty.
   sampleCsvUrl: "data/sample-listings.csv",
