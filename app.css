@@ -6,6 +6,9 @@
 .needs.chooser { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .needs.chooser { grid-template-columns: 1fr; } }
 
+/* Dreamfree logo in the header */
+.brand-img { display: block; height: 46px; width: auto; max-width: 60vw; }
+
 /* Top-right tools: staff link and language switch */
 .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .staff-link { font-size: 13px; white-space: nowrap; }
