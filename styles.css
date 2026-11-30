@@ -6,8 +6,8 @@
 :root {
   --bg: #ffffff;            /* white background */
   --surface: #ffffff;
-  --ink: #111111;           /* black text */
-  --muted: #4b4b5c;         /* secondary text, high contrast on white */
+  --ink: #000000;           /* black text */
+  --muted: #1a1a1a;         /* secondary text: near-black, bold */
   --line: #e5e3ee;
   --brand: #4338ca;         /* indigo: main color and primary buttons */
   --brand-ink: #ffffff;
@@ -28,7 +28,7 @@
 
 * { box-sizing: border-box; }
 body {
-  margin: 0; color: var(--ink); font: 17px/1.6 var(--font); background: var(--bg);
+  margin: 0; color: var(--ink); font: 600 17px/1.6 var(--font); background: #ffffff;
 }
 a { color: var(--brand); font-weight: 600; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -138,7 +138,7 @@ nav a:hover, nav a[aria-current="page"] { color: var(--brand); text-decoration: 
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
 /* Navigator call-to-action band */
-.navigator { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; background: #ededff; }
+.navigator { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; background: #ffffff; border: 2px solid #4338ca; }
 .person { width: 72px; height: 72px; border-radius: 24px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font: 900 24px var(--font-head); }
 .status { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--brand); font-weight: 800; }
 .dot { width: 11px; height: 11px; border-radius: 50%; background: #2b8a3e; }
@@ -167,7 +167,7 @@ label { font-weight: 700; }
 /* Tables + status pills */
 .table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); }
 .table th, .table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.table th { font-size: 14px; color: var(--muted); font-weight: 800; background: #f6f5fc; }
+.table th { font-size: 14px; color: #000000; font-weight: 900; background: #ffffff; border-bottom: 2px solid #000000; }
 .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); }
 .pill { display: inline-block; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 800; }
 .pill.crisis { background: #ffd9d3; color: #7a1812; }
@@ -176,7 +176,7 @@ label { font-weight: 700; }
 .pill.done { background: #d3f5dc; color: #1e5c2c; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-.staff-band { background: #f6f5fc; border-top: 1px solid #e5e3ee; border-bottom: 1px solid #e5e3ee; }
+.staff-band { background: #ffffff; border-top: 2px solid #4338ca; border-bottom: 1px solid #e5e3ee; }
 .notice { border-radius: 16px; background: #ededff; padding: 14px 16px; font-size: 15px; border: 1px solid #c7c7f0; }
 
 /* Story and partner blocks (Year Up style: real people, real partners) */
