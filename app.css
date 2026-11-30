@@ -2,6 +2,12 @@
 
 [hidden] { display: none !important; }
 
+/* Top-right tools: staff link and language switch */
+.top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.staff-link { font-size: 13px; white-space: nowrap; }
+@media (max-width: 640px) { .staff-link { font-size: 12px; min-height: 36px; padding: 0 12px; } }
+@media print { .top-right { display: none !important; } }
+
 /* Demo banner: shown on every page until the listings are verified */
 .demo-banner {
   background: #ededff;
