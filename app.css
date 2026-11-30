@@ -2,6 +2,18 @@
 
 [hidden] { display: none !important; }
 
+/* Demo banner: shown on every page until the listings are verified */
+.demo-banner {
+  background: #fde7c2;
+  color: #3d2600;
+  border-bottom: 2px solid #f2a541;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+@media print { .demo-banner { display: none !important; } }
+
 /* Clear focus for every control */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid var(--accent);
