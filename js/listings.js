@@ -1,11 +1,11 @@
 /*
- * LA Opportunity Navigator: listings loader, filters, and renderers.
+ * Dreamfree Navigator: listings loader, filters, and renderers.
  * Plain JavaScript, no dependencies. Listing text is inserted with textContent,
  * never as HTML, so a bad cell in the sheet cannot inject markup.
  *
- * Page setup: set <body data-page="youth|case|school"> and add the elements
- * named in initPage() below. Nothing is stored about a person; favorites and
- * the referral/family list live only in the browser.
+ * Page setup: set <body data-page="youth|case|school|navigator"> and add the elements
+ * named in initPage() below. Nothing about a person is stored. Favorites and the
+ * referral/family list hold program ids only, in this browser.
  */
 (function (root) {
   'use strict';
@@ -17,6 +17,7 @@
   var REQUIRED = ['id', 'name', 'organization', 'need_category', 'status', 'source_url', 'last_verified'];
   var NEED_COLORS = { Food: 'food', Housing: 'housing', 'Mental health': 'mental', Transportation: 'transport', Workforce: 'workforce' };
   var PILL = { crisis: 'crisis', urgent: 'urgent', planning: 'plan' };
+  var COST_RANK = { free: 0, low: 1, paid: 2 };
 
   function t(key) { return STR[key] || key; }
 
@@ -145,7 +146,7 @@
       });
   }
 
-  /* ---------- Filtering ---------- */
+  /* ---------- Filtering and sorting ---------- */
   function daysSince(dateStr) {
     var d = new Date(dateStr);
     if (isNaN(d.getTime())) return Infinity;
@@ -159,6 +160,7 @@
       if (hay.indexOf(f.q.toLowerCase()) === -1) return false;
     }
     if (f.need && it.need !== f.need) return false;
+    if (f.todayOnly && it.urgency !== 'crisis' && it.urgency !== 'urgent') return false;
     if (f.age) {
       var a = parseInt(f.age, 10);
       if (!isNaN(it.ageMin) && a < it.ageMin) return false;
@@ -169,6 +171,17 @@
     if (f.zip && !countywide && it.zips.indexOf(f.zip) === -1) return false;
     if (f.freeOnly && it.cost !== 'free') return false;
     return true;
+  }
+
+  /* Free options first, then low cost, then paid. Order within a group is kept. */
+  function sortFreeFirst(items) {
+    return items.map(function (it, idx) { return { it: it, idx: idx }; })
+      .sort(function (a, b) {
+        var ra = COST_RANK[a.it.cost] !== undefined ? COST_RANK[a.it.cost] : 3;
+        var rb = COST_RANK[b.it.cost] !== undefined ? COST_RANK[b.it.cost] : 3;
+        return ra !== rb ? ra - rb : a.idx - b.idx;
+      })
+      .map(function (x) { return x.it; });
   }
 
   /* ---------- Small DOM helper (text is always set with textContent) ---------- */
@@ -215,6 +228,14 @@
     try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) { /* storage blocked */ }
   }
 
+  /* ---------- Referral / family list kept for this browser tab (session storage, ids only) ---------- */
+  function readListIds(key) {
+    try { return JSON.parse(sessionStorage.getItem(key) || '[]'); } catch (e) { return []; }
+  }
+  function writeListIds(key, ids) {
+    try { sessionStorage.setItem(key, JSON.stringify(ids)); } catch (e) { /* storage blocked */ }
+  }
+
   function saveBtn(it) {
     var saved = getFavs().indexOf(it.id) !== -1;
     var b = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'aria-pressed': String(saved), text: saved ? t('saved') : t('save') });
@@ -235,6 +256,11 @@
     var b = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: added ? t('added') : label, disabled: added ? 'disabled' : null });
     b.addEventListener('click', function () { ctx.onAdd(it); });
     return b;
+  }
+
+  /* Where a "Talk to a Navigator" link goes on each page */
+  function navigatorHref(mode) {
+    return mode === 'youth' ? '#navigator' : '#handoff';
   }
 
   /* ---------- Renderers ---------- */
@@ -260,23 +286,37 @@
     if (tel) actions.push(h('a', { class: 'btn btn-primary btn-sm', href: tel, text: t('call') }));
     var web = safeUrl(it.website);
     if (web) actions.push(h('a', { class: 'btn btn-ghost btn-sm', href: web, target: '_blank', rel: 'noopener noreferrer', text: t('website') }));
-    if (mode === 'youth') actions.push(saveBtn(it));
+    if (mode === 'youth') {
+      actions.push(h('a', { class: 'btn btn-accent btn-sm', href: navigatorHref(mode), text: t('askNavigator') }));
+      actions.push(saveBtn(it));
+    }
     if (mode === 'school') actions.push(addBtn(it, t('addFamily'), ctx));
     kids.push(h('div', { class: 'row' }, actions));
 
     return h('article', { class: 'card res', style: '--c:' + color }, kids);
   }
 
+  /* Shown when a search returns nothing: the next step is always a person */
+  function noMatchesNode(mode) {
+    return h('div', { class: 'card', style: 'grid-column:1/-1' }, [
+      h('p', { text: t('noMatches') }),
+      h('a', { class: 'btn btn-accent btn-sm', href: navigatorHref(mode), text: t('askNavigator') })
+    ]);
+  }
+
   function renderCards(container, items, mode, ctx) {
     container.innerHTML = '';
-    if (!items.length) { container.appendChild(h('p', { class: 'muted', text: t('noMatches') })); return; }
+    if (!items.length) { container.appendChild(noMatchesNode(mode)); return; }
     items.forEach(function (it) { container.appendChild(card(it, mode, ctx)); });
   }
 
   function renderRows(tbody, items, ctx) {
     tbody.innerHTML = '';
     if (!items.length) {
-      tbody.appendChild(h('tr', null, [h('td', { colspan: '6', class: 'muted', text: t('noMatches') })]));
+      tbody.appendChild(h('tr', null, [h('td', { colspan: '6' }, [
+        h('p', { class: 'muted', text: t('noMatches') }),
+        h('a', { class: 'btn btn-accent btn-sm', href: '#handoff', text: t('askNavigator') })
+      ])]));
       return;
     }
     items.forEach(function (it) {
@@ -316,9 +356,8 @@
     else { node.hidden = true; }
   }
 
-  function printList(listNode) {
-    var out = $('[data-print-list]');
-    renderList(out, listNode.__list || []);
+  function printList(list) {
+    renderList($('[data-print-list]'), list);
     document.body.classList.add('printing');
     root.addEventListener('afterprint', function done() {
       document.body.classList.remove('printing');
@@ -330,6 +369,7 @@
   function initPage() {
     var page = document.body && document.body.getAttribute('data-page');
     if (!page) return;
+    var LIST_KEY = 'nav-list-' + page;
 
     var ui = {
       q: $('[data-filter="q"]'),
@@ -342,10 +382,13 @@
       table: $('[data-results-table]'),
       status: $('[data-status]'),
       list: $('[data-list]'),
-      print: $('[data-print]')
+      print: $('[data-print]'),
+      today: $('[data-today]'),
+      consent: $('[data-consent]'),
+      send: $('[data-send]'),
+      sendNote: $('[data-send-note]')
     };
-    var state = { items: [], list: [] };
-    state.listRef = { __list: state.list };
+    var state = { items: [], list: [], today: false };
 
     function filters() {
       return {
@@ -354,7 +397,8 @@
         age: ui.age ? ui.age.value : '',
         area: ui.area ? ui.area.value : '',
         zip: ui.zip ? ui.zip.value.trim() : '',
-        freeOnly: !!(ui.free && ui.free.checked)
+        freeOnly: !!(ui.free && ui.free.checked),
+        todayOnly: state.today
       };
     }
 
@@ -363,6 +407,7 @@
       onAdd: function (it) {
         if (ctx.has(it)) return;
         state.list.push(it);
+        writeListIds(LIST_KEY, state.list.map(function (x) { return x.id; }));
         renderList(ui.list, state.list);
         draw();
       }
@@ -370,7 +415,7 @@
 
     function draw() {
       var f = filters();
-      var shown = state.items.filter(function (it) { return matches(it, f); });
+      var shown = sortFreeFirst(state.items.filter(function (it) { return matches(it, f); }));
       if (ui.grid) renderCards(ui.grid, shown, page, ctx);
       if (ui.table) renderRows(ui.table, shown, ctx);
     }
@@ -381,20 +426,44 @@
       ui[k].addEventListener('change', draw);
     });
 
-    // Youth need cards set the need filter instead of only jumping to the results.
+    // Youth need tiles set the need filter instead of only jumping to the results.
     $all('[data-need-pick]').forEach(function (a) {
       a.addEventListener('click', function () {
         if (ui.need) { ui.need.value = a.getAttribute('data-need-pick'); draw(); }
       });
     });
 
-    if (ui.print) ui.print.addEventListener('click', function () { printList(state.listRef); });
+    // "Need something today?" shows only crisis and urgent programs.
+    if (ui.today) {
+      ui.today.addEventListener('click', function () {
+        state.today = !state.today;
+        ui.today.setAttribute('aria-pressed', String(state.today));
+        draw();
+      });
+    }
+
+    if (ui.print) ui.print.addEventListener('click', function () { printList(state.list); });
+
+    // Handoff forms: sending stays off until consent is confirmed. Nothing is sent in the demo.
+    if (ui.send) {
+      if (ui.consent) {
+        ui.send.disabled = !ui.consent.checked;
+        ui.consent.addEventListener('change', function () { ui.send.disabled = !ui.consent.checked; });
+      }
+      ui.send.addEventListener('click', function () {
+        if (ui.sendNote) ui.sendNote.textContent = t('demoNotSent');
+      });
+    }
 
     renderList(ui.list, state.list);
     if (ui.grid) renderCards(ui.grid, [], page, ctx);
 
     loadListings().then(function (res) {
       state.items = res.items;
+      // Restore this tab's referral or family list (ids only).
+      var savedIds = readListIds(LIST_KEY);
+      state.list = res.items.filter(function (it) { return savedIds.indexOf(it.id) !== -1; });
+      renderList(ui.list, state.list);
       showStatus(ui.status, res.source);
       draw();
     });
@@ -414,6 +483,7 @@
     validateRow: validateRow,
     toListing: toListing,
     matches: matches,
+    sortFreeFirst: sortFreeFirst,
     loadListings: loadListings
   };
   root.NavListings = api;

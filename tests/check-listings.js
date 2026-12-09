@@ -37,6 +37,10 @@ check('age filter: age 25 excludes 16-24 and 18-24 programs', age25.every(it => 
 // 5. Free-only filter.
 check('free-only filter returns only free listings', items.filter(it => L.matches(it, { freeOnly: true })).every(it => it.cost === 'free'));
 
+// 5b. Free options sort first, then low cost, then paid.
+const sorted = L.sortFreeFirst([{ id: 'a', cost: 'paid' }, { id: 'b', cost: 'free' }, { id: 'c', cost: 'low' }, { id: 'd', cost: 'free' }]);
+check('free-first sort: free, then low, then paid, keeping order within a group', sorted.map(x => x.id).join(',') === 'b,d,c,a', sorted.map(x => x.id).join(','));
+
 // 6. Injected HTML in a cell is treated as plain text by the parser (no field splitting).
 const quoted = L.parseCSV('id,name,source_url\n1,"Shelter, Inc. <b>x</b>",https://example.com');
 check('quoted commas stay in one field', quoted[0].name === 'Shelter, Inc. <b>x</b>', JSON.stringify(quoted[0]));

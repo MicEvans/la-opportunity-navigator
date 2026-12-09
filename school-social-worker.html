@@ -133,9 +133,10 @@
           <option>Other</option>
         </select>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:14px">
-          <input type="checkbox" style="margin-top:4px"> <span>Written consent from student or guardian is on file.</span>
+          <input type="checkbox" data-consent style="margin-top:4px"> <span>Written consent from student or guardian is on file.</span>
         </label>
-        <button class="btn btn-accent" type="button" style="width:100%">Send handoff</button>
+        <button class="btn btn-accent" type="button" style="width:100%" data-send disabled>Send handoff</button>
+        <p class="muted" data-send-note role="status" style="font-size:14px;margin:10px 0 0"></p>
       </div>
 
       <div class="card">

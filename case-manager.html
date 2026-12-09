@@ -131,8 +131,11 @@
         </select>
         <label for="notes" style="font-size:14px;font-weight:600">Notes (no full names or case numbers)</label>
         <textarea id="notes" class="field" rows="3" style="padding:10px 14px;min-height:88px;margin:6px 0 12px"></textarea>
-        <div class="notice" style="margin-bottom:12px">Youth consent to share is confirmed before submitting.</div>
-        <button class="btn btn-primary" type="button" style="width:100%">Send handoff</button>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:14px">
+          <input type="checkbox" data-consent style="margin-top:4px;width:20px;height:20px"> <span>The youth has agreed to share their information with a Navigator.</span>
+        </label>
+        <button class="btn btn-primary" type="button" style="width:100%" data-send disabled>Send handoff</button>
+        <p class="muted" data-send-note role="status" style="font-size:14px;margin:10px 0 0"></p>
       </div>
     </div>
   </section>

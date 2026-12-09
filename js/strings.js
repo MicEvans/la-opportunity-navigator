@@ -20,6 +20,8 @@ window.NAV_STRINGS = {
     staleWarning: "Call to confirm hours and eligibility. This listing was last checked a while ago.",
     unavailable: "Listings are temporarily unavailable. Call 211 to get help now.",
     exampleNote: "Showing example listings. Connect the Google Sheet to see real programs.",
+    askNavigator: "Talk to a Navigator",
+    demoNotSent: "Demo only: this handoff was not sent. It will reach a Navigator once the backend is connected.",
     needsToday: "Needs today",
     urgent: "Urgent",
     planning: "Planning"
