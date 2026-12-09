@@ -327,9 +327,19 @@
         h('td', { text: ageText(it) + ' · ' + (it.area || '') }),
         h('td', null, [h('span', { class: 'pill ' + (PILL[it.urgency] || 'plan'), text: urgencyLabel(it.urgency) })]),
         h('td', { text: fmtDate(it.lastVerified) + stale }),
-        h('td', null, [addBtn(it, t('addReferral'), ctx)])
+        h('td', null, [addBtn(it, t('addReferral'), ctx), accountBtn(it, ctx)])
       ]));
     });
+  }
+
+  /* Signed-in case managers get a "Save to my resources" button. ctx.account is null when signed out. */
+  function accountBtn(it, ctx) {
+    if (!ctx.account) return null;
+    var on = Object.prototype.hasOwnProperty.call(ctx.account.saved, it.id);
+    var b = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', 'aria-pressed': String(on),
+      text: on ? t('savedToAccount') : t('saveToAccount') });
+    b.addEventListener('click', function () { ctx.account.toggle(it, b); });
+    return b;
   }
 
   function renderList(ol, list) {
@@ -413,6 +423,22 @@
       }
     };
 
+    /* Saves or removes a program in the signed-in person's account (Supabase). */
+    function toggleAccount(it, btn) {
+      var account = ctx.account;
+      if (!account || !root.NavAccount) return;
+      var on = Object.prototype.hasOwnProperty.call(account.saved, it.id);
+      btn.disabled = true;
+      var job = on ? root.NavAccount.unsave(it.id) : root.NavAccount.save(it.id);
+      job.then(function () {
+        if (on) delete account.saved[it.id]; else account.saved[it.id] = '';
+        draw();
+      }, function () {
+        btn.disabled = false;
+        if (ui.status) { ui.status.hidden = false; ui.status.textContent = t('accountError'); }
+      });
+    }
+
     function draw() {
       var f = filters();
       var shown = sortFreeFirst(state.items.filter(function (it) { return matches(it, f); }));
@@ -458,6 +484,16 @@
     renderList(ui.list, state.list);
     if (ui.grid) renderCards(ui.grid, [], page, ctx);
 
+    // If a case manager is signed in, load their saved programs so the table can show them.
+    function startAccount() {
+      if (!ui.table || !root.NavAccount || !root.NavAccount.configured()) return;
+      root.NavAccount.session().then(function (s) {
+        if (!s) return;
+        ctx.account = { saved: {}, toggle: toggleAccount };
+        return root.NavAccount.savedMap().then(function (m) { ctx.account.saved = m; draw(); });
+      }).catch(function () { /* signed-out or offline: the table works without accounts */ });
+    }
+
     loadListings().then(function (res) {
       state.items = res.items;
       // Restore this tab's referral or family list (ids only).
@@ -465,6 +501,7 @@
       state.list = res.items.filter(function (it) { return savedIds.indexOf(it.id) !== -1; });
       renderList(ui.list, state.list);
       showStatus(ui.status, res.source);
+      startAccount();
       draw();
     });
   }

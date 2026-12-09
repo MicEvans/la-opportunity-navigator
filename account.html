@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Manager Sign In – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="account">
+
+<div class="demo-banner" role="status">DEMO: Accounts are for invited case managers only.</div>
+
+<div class="crisis" role="region" aria-label="Crisis help">
+  <div class="wrap">
+    <span>In danger or thinking about ending your life? Get help now.</span>
+    <span>Call or text <a href="tel:988">988</a> &nbsp;·&nbsp; Emergency <a href="tel:911">911</a> &nbsp;·&nbsp; Resources: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <div class="top-right">
+      <a class="btn btn-ghost btn-sm staff-link" href="case-manager.html">Search resources</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Case managers</span>
+      <h1>Sign in</h1>
+      <p class="lead">Accounts are created by invitation only. If you don't have an account yet, ask your Dreamfree Navigator contact to invite you.</p>
+    </div>
+  </section>
+
+  <!-- Not configured: shown if the keys are missing -->
+  <section data-panel="setup" hidden>
+    <div class="wrap">
+      <div class="notice">Sign-in is not connected yet. Ask the site owner to add the Supabase keys in js/config.js.</div>
+    </div>
+  </section>
+
+  <!-- Sign in -->
+  <section data-panel="signin" hidden>
+    <div class="wrap split">
+      <form class="card" data-form="signin" novalidate>
+        <h2 style="font-size:26px">Sign in</h2>
+        <label for="si-email">Email</label>
+        <input id="si-email" class="field" type="email" autocomplete="username" required style="margin:8px 0 14px">
+        <label for="si-pass">Password</label>
+        <input id="si-pass" class="field" type="password" autocomplete="current-password" required style="margin:8px 0 14px">
+        <button class="btn btn-primary" type="submit" style="width:100%">Sign in</button>
+        <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
+      </form>
+      <form class="card" data-form="reset" novalidate>
+        <h2 style="font-size:26px">Forgot your password?</h2>
+        <p class="muted">Enter your email. If an account exists, we'll send a link to choose a new password.</p>
+        <label for="rs-email">Email</label>
+        <input id="rs-email" class="field" type="email" autocomplete="username" required style="margin:8px 0 14px">
+        <button class="btn btn-ghost" type="submit" style="width:100%">Send reset link</button>
+        <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Choose a new password (after clicking the emailed link) -->
+  <section data-panel="newpass" hidden>
+    <div class="wrap">
+      <form class="card" data-form="newpass" novalidate style="max-width:520px">
+        <h2 style="font-size:26px">Choose a new password</h2>
+        <label for="np-pass">New password (at least 10 characters)</label>
+        <input id="np-pass" class="field" type="password" autocomplete="new-password" minlength="10" required style="margin:8px 0 14px">
+        <button class="btn btn-primary" type="submit" style="width:100%">Save password</button>
+        <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Signed in -->
+  <section data-panel="home" hidden>
+    <div class="wrap">
+      <div class="card" style="max-width:640px">
+        <h2 style="font-size:26px">You're signed in</h2>
+        <p class="muted">Search programs, save the ones you use, and keep notes for your referrals.</p>
+        <div class="row" style="margin-top:18px">
+          <a class="btn btn-primary" href="case-manager.html">Search resources</a>
+          <a class="btn btn-accent" href="my-resources.html">My saved resources</a>
+          <button class="btn btn-ghost" type="button" data-signout>Sign out</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

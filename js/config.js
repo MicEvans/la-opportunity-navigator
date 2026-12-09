@@ -15,6 +15,13 @@ window.NAV_CONFIG = {
   // Text-in number for the "Text HELP to ..." prompts. Replace the placeholder once it exists.
   smsNumber: "[SMS number]",
 
+  // Case manager accounts (Supabase). The publishable key is designed to be public;
+  // data is protected by row-level security. Never put the "service_role" key here.
+  supabaseUrl: "https://jxyurilswxuyddcamemz.supabase.co",
+  supabaseKey: "sb_publishable_gJt5WHVMdz9xWmrakOOojA_0Ra2u3Eh",
+  // Public address of the site. Password reset emails return here.
+  siteUrl: "https://micevans.github.io/la-opportunity-navigator/",
+
   // Crisis numbers. The crisis strips in the HTML pages use the same numbers.
   crisis: { suicide: "988", emergency: "911", resources: "211" }
 };

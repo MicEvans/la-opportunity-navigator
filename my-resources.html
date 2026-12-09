@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Saved Resources – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Saved resources are private to each signed-in case manager.</div>
+
+<div class="crisis" role="region" aria-label="Crisis help">
+  <div class="wrap">
+    <span>In danger or thinking about ending your life? Get help now.</span>
+    <span>Call or text <a href="tel:988">988</a> &nbsp;·&nbsp; Emergency <a href="tel:911">911</a> &nbsp;·&nbsp; Resources: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <div class="top-right">
+      <a class="btn btn-ghost btn-sm staff-link" href="case-manager.html">Search resources</a>
+      <a class="btn btn-ghost btn-sm staff-link" href="account.html">Account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Case managers</span>
+      <h1>My saved resources</h1>
+      <p class="lead">Programs you saved while searching. Add a short note for your own reference. Don't add names or other client details.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap">
+      <div class="card" style="max-width:640px">
+        <h2 style="font-size:24px">Sign in to see your saved resources</h2>
+        <p class="muted">Your saved list is private to your account.</p>
+        <a class="btn btn-primary" href="account.html">Go to sign in</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-panel="notconfigured" hidden>
+    <div class="wrap">
+      <div class="notice">Saved resources are not connected yet. Ask the site owner to add the Supabase keys in js/config.js.</div>
+    </div>
+  </section>
+
+  <section data-panel="list" hidden>
+    <div class="wrap">
+      <div class="notice" data-status hidden style="margin-bottom:14px"></div>
+      <div class="results" data-saved-list></div>
+      <p class="muted" data-empty hidden style="margin-top:16px">Nothing saved yet. <a href="case-manager.html">Search resources</a> and choose "Save to my resources."</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/saved.js"></script>
+</body>
+</html>
