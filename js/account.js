@@ -48,7 +48,8 @@
     if (!A || !A.configured() || !A.client()) { show('setup'); return; }
     var c = A.client();
 
-    var wantsReset = /reset=1/.test(location.search) || /type=recovery/.test(location.hash);
+    // Invited case managers and people resetting a password both land here to choose a password.
+    var wantsReset = /reset=1/.test(location.search) || /type=(recovery|invite)/.test(location.hash);
 
     // Supabase sends the reset link back with a recovery event.
     c.auth.onAuthStateChange(function (event) {
