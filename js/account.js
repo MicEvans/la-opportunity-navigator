@@ -82,8 +82,10 @@
     function ruleResults(pass) {
       return {
         length: pass.length >= 10,
-        letter: /[A-Za-z]/.test(pass),
-        number: /[0-9]/.test(pass)
+        lower: /[a-z]/.test(pass),
+        upper: /[A-Z]/.test(pass),
+        number: /[0-9]/.test(pass),
+        symbol: /[^A-Za-z0-9]/.test(pass)
       };
     }
     function paintRules() {
@@ -100,7 +102,7 @@
     wire('newpass', function (form) {
       var pass = form.querySelector('#np-pass').value;
       var r = ruleResults(pass);
-      if (!r.length || !r.letter || !r.number) {
+      if (!r.length || !r.lower || !r.upper || !r.number || !r.symbol) {
         return Promise.reject(new Error('Password does not meet the requirements shown above.'));
       }
       return A.updatePassword(pass).then(function () {

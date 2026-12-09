@@ -78,8 +78,10 @@
         <p id="np-rules" style="font-weight:800;margin:0 0 6px">Your password must have:</p>
         <ul class="pw-rules" style="list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px">
           <li data-rule="length">○ At least 10 characters</li>
-          <li data-rule="letter">○ At least one letter</li>
-          <li data-rule="number">○ At least one number</li>
+          <li data-rule="lower">○ One lowercase letter (a–z)</li>
+          <li data-rule="upper">○ One uppercase letter (A–Z)</li>
+          <li data-rule="number">○ One number (0–9)</li>
+          <li data-rule="symbol">○ One symbol (for example ! @ # $ %)</li>
         </ul>
         <button class="btn btn-primary" type="submit" style="width:100%">Save password</button>
         <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
