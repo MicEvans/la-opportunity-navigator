@@ -73,8 +73,14 @@
     <div class="wrap">
       <form class="card" data-form="newpass" novalidate style="max-width:520px">
         <h2 style="font-size:26px">Choose a new password</h2>
-        <label for="np-pass">New password (at least 10 characters)</label>
-        <input id="np-pass" class="field" type="password" autocomplete="new-password" minlength="10" required style="margin:8px 0 14px">
+        <label for="np-pass">New password</label>
+        <input id="np-pass" class="field" type="password" autocomplete="new-password" minlength="10" required aria-describedby="np-rules" style="margin:8px 0 12px">
+        <p id="np-rules" style="font-weight:800;margin:0 0 6px">Your password must have:</p>
+        <ul class="pw-rules" style="list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px">
+          <li data-rule="length">○ At least 10 characters</li>
+          <li data-rule="letter">○ At least one letter</li>
+          <li data-rule="number">○ At least one number</li>
+        </ul>
         <button class="btn btn-primary" type="submit" style="width:100%">Save password</button>
         <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
       </form>

@@ -27,6 +27,7 @@
     if (/Invalid login/i.test(m)) return 'Email or password is not right. Try again, or use "Forgot your password?"';
     if (/Email not confirmed/i.test(m)) return 'Your account is waiting for confirmation. Open the invitation email first.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a few minutes and try again.';
+    if (/requirements shown above/i.test(m)) return m;
     if (/should be at least|Password should/i.test(m)) return 'Choose a longer password (at least 10 characters).';
     return 'Something went wrong. Try again. If it keeps happening, contact your Dreamfree Navigator contact.';
   }
@@ -76,9 +77,32 @@
       });
     });
 
+    // Password rules: shown on the page and checked as the person types.
+    var npInput = document.querySelector('#np-pass');
+    function ruleResults(pass) {
+      return {
+        length: pass.length >= 10,
+        letter: /[A-Za-z]/.test(pass),
+        number: /[0-9]/.test(pass)
+      };
+    }
+    function paintRules() {
+      if (!npInput) return;
+      var r = ruleResults(npInput.value);
+      document.querySelectorAll('.pw-rules li').forEach(function (li) {
+        var met = r[li.getAttribute('data-rule')];
+        li.textContent = (met ? '✓ ' : '○ ') + li.textContent.replace(/^[✓○] /, '');
+        li.style.color = met ? '#1e7a3a' : '#000000';
+      });
+    }
+    if (npInput) npInput.addEventListener('input', paintRules);
+
     wire('newpass', function (form) {
       var pass = form.querySelector('#np-pass').value;
-      if (pass.length < 10) return Promise.reject(new Error('Password should be at least 10 characters'));
+      var r = ruleResults(pass);
+      if (!r.length || !r.letter || !r.number) {
+        return Promise.reject(new Error('Password does not meet the requirements shown above.'));
+      }
       return A.updatePassword(pass).then(function () {
         say(form, 'Password saved. You are signed in.', false);
         history.replaceState(null, '', location.pathname);
