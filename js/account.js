@@ -28,7 +28,7 @@
     if (/Email not confirmed/i.test(m)) return 'Your account is waiting for confirmation. Open the invitation email first.';
     if (/rate limit|too many/i.test(m)) return 'Too many tries. Wait a few minutes and try again.';
     if (/requirements shown above/i.test(m)) return m;
-    if (/should be at least|Password should/i.test(m)) return 'Choose a longer password (at least 10 characters).';
+    if (/should be at least|Password should/i.test(m)) return 'Choose a longer password (at least 8 characters).';
     return 'Something went wrong. Try again. If it keeps happening, contact your Dreamfree Navigator contact.';
   }
 
@@ -81,7 +81,7 @@
     var npInput = document.querySelector('#np-pass');
     function ruleResults(pass) {
       return {
-        length: pass.length >= 10,
+        length: pass.length >= 8,
         lower: /[a-z]/.test(pass),
         upper: /[A-Z]/.test(pass),
         number: /[0-9]/.test(pass),
