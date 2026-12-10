@@ -44,8 +44,11 @@
           });
         });
       });
-    }).catch(function () {
-      show('signedout');
+    }).catch(function (err) {
+      if (err && /not signed in/i.test(err.message || '')) { show('signedout'); return; }
+      // Signed in, but the profile row is missing or unreadable.
+      show('app');
+      say('Your profile is not set up yet. Ask your Dreamfree Navigator contact to finish setting up your account.', true);
     });
   }
 
