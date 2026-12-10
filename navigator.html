@@ -18,25 +18,9 @@
   </div>
 </div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
-      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
-    </a>
-    <nav aria-label="Main">
-      <a href="#caseload" aria-current="page">My caseload</a>
-      <a href="#queue">Handoff queue</a>
-      <a href="#partners">Partners</a>
-      <a href="#checklist" class="keep">Checklist</a>
-    </nav>
-    <div class="top-right">
-      <a class="btn btn-ghost btn-sm staff-link" href="navigator.html" aria-current="page">Staff: Navigator dashboard</a>
-      <button class="lang" type="button" aria-label="Change language">EN / ES</button>
-    </div>
-  </div>
-</header>
+<div id="site-header"></div>
 
-<main>
+<main id="main">
 
   <section style="padding-bottom:20px">
     <div class="wrap">
@@ -148,12 +132,12 @@
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
-    <span><a href="index.html">Switch audience</a></span>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
 </body>
 </html>
