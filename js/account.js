@@ -38,6 +38,11 @@
         if (g && p.first_name) g.textContent = 'Welcome back, ' + p.first_name;
         var sub = document.querySelector('[data-subline]');
         if (sub && p.title) sub.textContent = p.title + ': pick up where you left off.';
+        // Partner and owner tiles appear only for the matching role.
+        document.querySelectorAll('[data-role-show]').forEach(function (el) {
+          var roles = el.getAttribute('data-role-show').split(',');
+          el.hidden = roles.indexOf(p.role) === -1;
+        });
       }).catch(function () {});
 
       window.NavRecords.listClients().then(function (rows) {

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Events – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Events go public only after the platform owner approves them.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <nav aria-label="Partner">
+      <a href="events.html">Public events</a>
+      <a href="events-manage.html" aria-current="page">My events</a>
+      <a href="profile.html" class="keep">My profile</a>
+    </nav>
+    <div class="top-right"><a class="btn btn-ghost btn-sm staff-link" href="account.html">Account</a></div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Partner organizations</span>
+      <h1>My events</h1>
+      <p class="lead">Post events for your organization. Every event is reviewed before it appears publicly. Don't include clients' names or personal details, and don't use photos of young people without written permission.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="notpartner" hidden>
+    <div class="wrap"><div class="notice">Your organization is not a verified partner yet. Ask your Dreamfree Navigator contact to verify it.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+
+      <div class="split">
+        <!-- Form -->
+        <form class="card" data-form="event" novalidate style="display:grid;gap:12px">
+          <h2 style="font-size:24px" data-form-title>New event</h2>
+          <input type="hidden" data-editing-id>
+
+          <label for="m-title">Event title</label>
+          <input id="m-title" class="field" type="text" maxlength="140" required>
+
+          <label for="m-desc">Description (plain language, under 2000 characters)</label>
+          <textarea id="m-desc" class="field" rows="4" maxlength="2000" style="padding:10px 14px;min-height:110px"></textarea>
+
+          <label for="m-need">Need it serves</label>
+          <select id="m-need" class="field">
+            <option>Food</option><option>Housing</option><option>Mental health</option>
+            <option>Transportation</option><option>Workforce</option><option>Other</option>
+          </select>
+
+          <div class="split" style="gap:12px">
+            <div>
+              <label for="m-start">Starts (your local time)</label>
+              <input id="m-start" class="field" type="datetime-local" required>
+            </div>
+            <div>
+              <label for="m-end">Ends (your local time)</label>
+              <input id="m-end" class="field" type="datetime-local" required>
+            </div>
+          </div>
+
+          <label style="display:flex;gap:10px;align-items:center;font-size:16px">
+            <input id="m-virtual" type="checkbox" style="width:20px;height:20px"> Online event
+          </label>
+          <label for="m-venue">Place name (leave blank for online)</label>
+          <input id="m-venue" class="field" type="text" maxlength="120">
+          <label for="m-address">Street address</label>
+          <input id="m-address" class="field" type="text" maxlength="200">
+
+          <div class="split" style="gap:12px">
+            <div>
+              <label for="m-zip">ZIP code</label>
+              <input id="m-zip" class="field" type="text" inputmode="numeric" maxlength="5">
+            </div>
+            <div>
+              <label for="m-area">Service area (for example, South LA or Countywide)</label>
+              <input id="m-area" class="field" type="text" maxlength="80">
+            </div>
+          </div>
+
+          <div class="split" style="gap:12px">
+            <div>
+              <label for="m-agemin">Youngest age</label>
+              <input id="m-agemin" class="field" type="number" min="0" max="30">
+            </div>
+            <div>
+              <label for="m-agemax">Oldest age</label>
+              <input id="m-agemax" class="field" type="number" min="0" max="30">
+            </div>
+          </div>
+
+          <label for="m-cost">Cost</label>
+          <select id="m-cost" class="field"><option value="free">Free</option><option value="low">Low cost</option><option value="paid">Paid</option></select>
+
+          <label for="m-url">Registration link (must start with https://)</label>
+          <input id="m-url" class="field" type="url" placeholder="https://" maxlength="300">
+
+          <label for="m-phone">Contact phone (organization's line)</label>
+          <input id="m-phone" class="field" type="tel" maxlength="30">
+
+          <label for="m-flyer">Flyer (JPG, PNG, or WebP, up to 5 MB)</label>
+          <input id="m-flyer" class="field" type="file" accept="image/jpeg,image/png,image/webp" style="padding:10px">
+          <p class="muted" data-flyer-now hidden style="margin:0;font-size:14px"></p>
+
+          <div class="row" style="margin-top:6px">
+            <button class="btn btn-primary" type="button" data-save="pending">Submit for review</button>
+            <button class="btn btn-ghost" type="button" data-save="draft">Save as draft</button>
+            <button class="btn btn-ghost" type="button" data-reset>Clear form</button>
+          </div>
+        </form>
+
+        <!-- My events -->
+        <div>
+          <h2 style="font-size:24px">Our events</h2>
+          <div data-my-events style="display:grid;gap:14px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
+<script src="js/events-lib.js"></script>
+<script src="js/events-manage.js"></script>
+</body>
+</html>

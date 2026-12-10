@@ -63,7 +63,19 @@
       h('div', { class: 'row' }, [copy])
     ]);
 
+    var flyer = h('div', { class: 'flyer-slot' });
+    if (ev.flyer_path) {
+      var c = NA.client();
+      c.storage.from('event-flyers').createSignedUrl(ev.flyer_path, 3600).then(function (r) {
+        if (r.data && r.data.signedUrl) {
+          flyer.appendChild(h('img', { src: r.data.signedUrl, alt: 'Flyer for ' + ev.title, loading: 'lazy',
+            style: 'width:100%;height:auto;border-radius:14px;border:1px solid var(--line);margin-bottom:12px' }));
+        }
+      });
+    }
+
     return h('article', { class: 'card res', style: '--c:' + color }, [
+      flyer,
       h('span', { class: 'tag', style: '--c:' + color, text: ev.need_category }),
       h('h3', { text: ev.title }),
       h('p', { class: 'muted', style: 'margin:0', text: ev.org_name || 'Partner organization' }),
@@ -83,7 +95,7 @@
     var c = NA && NA.client ? NA.client() : null;
     if (!c) return Promise.resolve({ error: 'not configured' });
     return c.from('events')
-      .select('id, title, description, need_category, starts_at, ends_at, is_virtual, venue, address, zip, service_area, age_min, age_max, cost, registration_url, contact_phone, org_name')
+      .select('id, title, description, need_category, starts_at, ends_at, is_virtual, venue, address, zip, service_area, age_min, age_max, cost, registration_url, contact_phone, org_name, flyer_path')
       .eq('status', 'approved')
       .gte('ends_at', new Date().toISOString())
       .order('starts_at', { ascending: true })
