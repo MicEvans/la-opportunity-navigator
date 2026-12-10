@@ -49,7 +49,7 @@
 
     if (!profile) {
       right = h('div', { class: 'top-right' }, [
-        h('a', { class: 'btn btn-primary btn-sm', href: 'account.html', text: 'Staff sign in' })
+        h('a', { class: 'btn btn-primary btn-sm', href: 'account.html', text: 'Sign in' })
       ]);
     } else {
       var initial = (profile.first_name || 'Y').charAt(0).toUpperCase();
@@ -101,7 +101,7 @@
     var noscript = h('noscript', null, [
       h('a', { href: 'index.html', text: 'Find help' }), ' ',
       h('a', { href: 'events.html', text: 'Events' }), ' ',
-      h('a', { href: 'account.html', text: 'Staff sign in' })
+      h('a', { href: 'account.html', text: 'Sign in' })
     ]);
 
     return h('header', { class: 'nav' }, [
