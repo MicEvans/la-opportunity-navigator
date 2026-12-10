@@ -8,6 +8,43 @@
     document.querySelectorAll('[data-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-panel') !== name;
     });
+    if (name === 'home') loadHome();
+  }
+
+  /* Home screen: personal greeting and counts. Failures leave the defaults in place. */
+  function loadHome() {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function countUp(sel, target) {
+      var el = document.querySelector(sel);
+      if (!el) return;
+      if (reduce || target === 0) { el.textContent = String(target); return; }
+      var start = null;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min(1, (ts - start) / 700);
+        el.textContent = String(Math.round(target * p));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    if (window.NavRecords) {
+      window.NavRecords.me().then(function (p) {
+        var g = document.querySelector('[data-greeting]');
+        if (g && p.first_name) g.textContent = 'Welcome back, ' + p.first_name;
+        var sub = document.querySelector('[data-subline]');
+        if (sub && p.title) sub.textContent = p.title + ': pick up where you left off.';
+      }).catch(function () {});
+
+      window.NavRecords.listClients().then(function (rows) {
+        countUp('[data-stat-clients]', rows.length);
+      }).catch(function () {});
+    }
+
+    A.savedMap().then(function (m) {
+      countUp('[data-stat-saved]', Object.keys(m).length);
+    }).catch(function () {});
   }
 
   function say(form, text, isError) {

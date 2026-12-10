@@ -6,6 +6,41 @@
 .needs.chooser { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .needs.chooser { grid-template-columns: 1fr; } }
 
+/* Signed-in home screen */
+.home { padding-block: 40px 56px; }
+.home-hero { margin-bottom: 28px; }
+.home-stats { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+.stat {
+  border: 2px solid #4338ca; border-radius: 18px; padding: 12px 20px; min-width: 150px;
+  display: grid; background: #fff;
+}
+.stat b { font: 900 32px var(--font-head); color: #4338ca; font-variant-numeric: tabular-nums; }
+.stat span { font-weight: 700; font-size: 14px; color: var(--ink); }
+.home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.home-tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 22px; border: 2px solid var(--line);
+  border-radius: 22px; background: #fff; text-decoration: none; color: var(--ink);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.home-tile:hover { transform: translateY(-4px); border-color: #4338ca; box-shadow: 0 14px 30px rgba(67, 56, 202, .14); }
+.home-tile:focus-visible { outline: 3px solid #4338ca; outline-offset: 3px; }
+.home-tile strong { font: 800 20px var(--font-head); }
+.home-tile small { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.tile-icon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: #ededff; }
+.tile-go { margin-top: auto; padding-top: 8px; font-weight: 800; color: #4338ca; }
+.home-tile:hover .tile-go { text-decoration: underline; text-underline-offset: 4px; }
+.home-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line);
+}
+/* Entrance: each item rises in turn. Visible at rest if animations are off. */
+.home-rise { opacity: 0; transform: translateY(14px); animation: homeRise .6s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 90ms); }
+@keyframes homeRise { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-rise { opacity: 1; transform: none; animation: none; }
+  .home-tile, .home-tile:hover { transition: none; transform: none; }
+}
+
 /* Dreamfree logo in the header */
 .brand-img { display: block; height: 46px; width: auto; max-width: 60vw; }
 

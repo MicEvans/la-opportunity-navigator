@@ -89,20 +89,55 @@
     </div>
   </section>
 
-  <!-- Signed in -->
+  <!-- Signed in: home dashboard -->
   <section data-panel="home" hidden>
-    <div class="wrap">
-      <div class="card" style="max-width:640px">
-        <h2 style="font-size:26px">You're signed in</h2>
-        <p class="muted">Search programs, save the ones you use, and keep notes for your referrals.</p>
-        <div class="row" style="margin-top:18px">
-          <a class="btn btn-primary" href="case-manager.html">Search resources</a>
-          <a class="btn btn-accent" href="my-resources.html">My saved resources</a>
-          <a class="btn btn-ghost" href="clients.html">My clients</a>
-          <a class="btn btn-ghost" href="reports.html">Reports</a>
-          <a class="btn btn-ghost" href="profile.html">My profile</a>
-          <button class="btn btn-ghost" type="button" data-signout>Sign out</button>
+    <div class="wrap home">
+      <div class="home-hero">
+        <span class="eyebrow home-rise" style="--d:0">Signed in</span>
+        <h1 class="home-rise" style="--d:1" data-greeting>Welcome back</h1>
+        <p class="lead home-rise" style="--d:2" data-subline>Pick up where you left off.</p>
+        <div class="home-stats home-rise" style="--d:3">
+          <div class="stat"><b data-stat-clients>–</b><span>clients</span></div>
+          <div class="stat"><b data-stat-saved>–</b><span>saved programs</span></div>
         </div>
+      </div>
+
+      <div class="home-grid">
+        <a class="home-tile home-rise" style="--d:4" href="clients.html">
+          <span class="tile-icon" aria-hidden="true">👥</span>
+          <strong>My clients</strong>
+          <small>Add a client, record referrals, and update outcomes.</small>
+          <span class="tile-go" aria-hidden="true">Open →</span>
+        </a>
+        <a class="home-tile home-rise" style="--d:5" href="case-manager.html">
+          <span class="tile-icon" aria-hidden="true">🔎</span>
+          <strong>Search resources</strong>
+          <small>Find verified programs by need, age, and area.</small>
+          <span class="tile-go" aria-hidden="true">Open →</span>
+        </a>
+        <a class="home-tile home-rise" style="--d:6" href="my-resources.html">
+          <span class="tile-icon" aria-hidden="true">🔖</span>
+          <strong>Saved programs</strong>
+          <small>Programs you saved, with your own notes.</small>
+          <span class="tile-go" aria-hidden="true">Open →</span>
+        </a>
+        <a class="home-tile home-rise" style="--d:7" href="reports.html">
+          <span class="tile-icon" aria-hidden="true">📊</span>
+          <strong>Reports</strong>
+          <small>Referral totals by program, status, and outcome.</small>
+          <span class="tile-go" aria-hidden="true">Open →</span>
+        </a>
+        <a class="home-tile home-rise" style="--d:8" href="profile.html">
+          <span class="tile-icon" aria-hidden="true">🪪</span>
+          <strong>My profile</strong>
+          <small>Your name, title, and work phone.</small>
+          <span class="tile-go" aria-hidden="true">Open →</span>
+        </a>
+      </div>
+
+      <div class="home-foot home-rise" style="--d:9">
+        <p class="muted" style="margin:0">Client information is private to your organization.</p>
+        <button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>
       </div>
     </div>
   </section>
@@ -119,6 +154,7 @@
 <script src="js/config.js"></script>
 <script src="js/strings.js"></script>
 <script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
 <script src="js/account.js"></script>
 </body>
 </html>
