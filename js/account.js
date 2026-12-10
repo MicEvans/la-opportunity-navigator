@@ -8,6 +8,9 @@
     document.querySelectorAll('[data-panel]').forEach(function (p) {
       p.hidden = p.getAttribute('data-panel') !== name;
     });
+    // The "Sign in" heading only belongs on the sign-in screens.
+    var intro = document.querySelector('[data-intro]');
+    if (intro) intro.hidden = name === 'home';
     if (name === 'home') loadHome();
   }
 
