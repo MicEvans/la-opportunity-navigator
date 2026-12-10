@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Clients – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">TEST DATA ONLY: Enter made-up clients until your organization's agreement is signed and approved.</div>
+
+<div class="crisis" role="region" aria-label="Crisis help">
+  <div class="wrap">
+    <span>Client in immediate danger? Call 911, then follow your agency protocol.</span>
+    <span>Crisis line <a href="tel:988">988</a> &nbsp;·&nbsp; Resources <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <nav aria-label="Staff">
+      <a href="case-manager.html">Search</a>
+      <a href="my-resources.html">Saved</a>
+      <a href="reports.html">Reports</a>
+      <a href="profile.html" class="keep">My profile</a>
+    </nav>
+    <div class="top-right">
+      <a class="btn btn-ghost btn-sm staff-link" href="account.html">Account</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Your organization</span>
+      <h1>My clients</h1>
+      <p class="lead" data-org-line>Loading…</p>
+    </div>
+  </section>
+
+  <!-- Shown to people who are not signed in or have no organization -->
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><p class="muted">Client records are for signed-in staff in an organization.</p><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-gate hidden style="margin-bottom:16px">Client records are not enabled for your organization yet. The organization's data-sharing agreement must be signed and approved first.</div>
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+
+      <div class="split">
+        <!-- Add client -->
+        <form class="card" data-form="add" novalidate>
+          <h2 style="font-size:24px">Add a client</h2>
+          <p class="muted" style="font-size:15px">Only first name, last name, date of birth, and sex. Do not add contact details or notes about the youth's personal situation.</p>
+          <label for="c-first">First name</label>
+          <input id="c-first" class="field" type="text" maxlength="60" required style="margin:6px 0 12px">
+          <label for="c-last">Last name</label>
+          <input id="c-last" class="field" type="text" maxlength="60" required style="margin:6px 0 12px">
+          <label for="c-dob">Date of birth</label>
+          <input id="c-dob" class="field" type="date" required style="margin:6px 0 12px">
+          <label for="c-sex">Sex</label>
+          <select id="c-sex" class="field" style="margin:6px 0 14px">
+            <option value="">Prefer not to say / not recorded</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="another">Another</option>
+            <option value="prefer_not_to_say">Prefer not to say</option>
+          </select>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:14px">
+            <input type="checkbox" id="c-auth" required style="margin-top:4px;width:20px;height:20px">
+            <span>My agency or school district has authorized sharing this person's information, and I have confirmed it.</span>
+          </label>
+          <p class="notice" data-minor hidden style="margin-bottom:12px">This person is under 18. Confirm the authorization above before saving.</p>
+          <button class="btn btn-primary" type="submit" data-add-btn style="width:100%">Save client</button>
+        </form>
+
+        <!-- Client list -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+            <h2 style="font-size:24px">Clients</h2>
+            <button class="btn btn-ghost btn-sm" type="button" data-export>Export list (CSV)</button>
+          </div>
+          <input class="field" type="search" placeholder="Search by name" aria-label="Search clients" data-search style="margin:12px 0">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Name</th><th>Age</th><th>Sex</th><th></th></tr></thead>
+              <tbody data-client-rows></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client detail -->
+      <div class="card" data-detail hidden style="margin-top:24px">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+          <h2 style="font-size:24px" data-detail-name></h2>
+          <div class="row" style="margin-top:0">
+            <button class="btn btn-ghost btn-sm" type="button" data-close>Close</button>
+            <button class="btn btn-accent btn-sm" type="button" data-delete hidden>Delete client and referrals</button>
+          </div>
+        </div>
+        <p class="muted" data-detail-meta></p>
+
+        <h3>Referrals</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Program</th><th>Date</th><th>Status</th><th>Outcome</th><th></th></tr></thead>
+            <tbody data-referral-rows></tbody>
+          </table>
+        </div>
+
+        <form data-form="referral" novalidate style="margin-top:20px;display:grid;gap:12px;max-width:640px">
+          <h3>Add a referral</h3>
+          <label for="r-program">Program</label>
+          <select id="r-program" class="field" required data-program-picker></select>
+          <label for="r-note">Note (program details only, 500 characters)</label>
+          <textarea id="r-note" class="field" rows="3" maxlength="500" style="padding:10px 14px;min-height:88px" placeholder="For example: first visit Tuesday. Do not add personal details."></textarea>
+          <button class="btn btn-primary" type="submit" style="justify-self:start">Add referral</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="privacy-staff.html">Staff privacy notice</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/listings.js"></script>
+<script src="js/records.js"></script>
+<script src="js/clients.js"></script>
+</body>
+</html>

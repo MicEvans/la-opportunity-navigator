@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Referral Reports – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">TEST DATA ONLY until your organization's agreement is signed and approved.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <nav aria-label="Staff">
+      <a href="clients.html">My clients</a>
+      <a href="case-manager.html">Search</a>
+      <a href="profile.html" class="keep">My profile</a>
+    </nav>
+    <div class="top-right"><a class="btn btn-ghost btn-sm staff-link" href="account.html">Account</a></div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Your organization</span>
+      <h1>Referral reports</h1>
+      <p class="lead">Totals by program, status, and outcome. Groups with fewer than 5 referrals show no count, to protect privacy.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+      <div class="card">
+        <div class="filters" style="margin-top:0">
+          <label for="from">From</label>
+          <input id="from" class="field" type="date" style="flex:0 1 200px">
+          <label for="to">To</label>
+          <input id="to" class="field" type="date" style="flex:0 1 200px">
+          <button class="btn btn-primary btn-sm" type="button" data-run>Run report</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-export>Export client-level list (CSV)</button>
+        </div>
+        <p class="muted" style="font-size:14px">The CSV export contains names and dates of birth. It's logged, and only your organization's records are included.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Program</th><th>Status</th><th>Outcome</th><th>Referrals</th></tr></thead>
+            <tbody data-report-rows></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="privacy-staff.html">Staff privacy notice</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
+<script src="js/reports.js"></script>
+</body>
+</html>

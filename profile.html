@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">TEST DATA ONLY until your organization's agreement is signed and approved.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <nav aria-label="Staff">
+      <a href="clients.html">My clients</a>
+      <a href="reports.html">Reports</a>
+      <a href="my-resources.html" class="keep">Saved</a>
+    </nav>
+    <div class="top-right"><a class="btn btn-ghost btn-sm staff-link" href="account.html">Account</a></div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Staff profile</span>
+      <h1>My profile</h1>
+      <p class="lead">Your name and work contact appear on referral sheets you share. Your email is your sign-in email.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+      <form class="card" data-form="profile" novalidate style="max-width:640px;display:grid;gap:12px">
+        <label for="p-email">Email (from your sign-in)</label>
+        <input id="p-email" class="field" type="email" disabled>
+        <label for="p-first">First name</label>
+        <input id="p-first" class="field" type="text" maxlength="60" required>
+        <label for="p-last">Last name</label>
+        <input id="p-last" class="field" type="text" maxlength="60" required>
+        <label for="p-title">Title (for example, Case Manager or School Social Worker)</label>
+        <input id="p-title" class="field" type="text" maxlength="80">
+        <label for="p-phone">Work phone</label>
+        <input id="p-phone" class="field" type="tel" maxlength="30" autocomplete="tel">
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Save profile</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="privacy-staff.html">Staff privacy notice</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>
