@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upcoming Events – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Events are approved by the platform owner before they appear. Test events only until partners are verified.</div>
+
+<div class="crisis" role="region" aria-label="Crisis help">
+  <div class="wrap">
+    <span>In danger or thinking about ending your life? Get help now.</span>
+    <span>Call or text <a href="tel:988">988</a> &nbsp;·&nbsp; Emergency <a href="tel:911">911</a> &nbsp;·&nbsp; Food, shelter, rides: <a href="tel:211">211</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Dreamfree Navigator home">
+      <img class="brand-img" src="img/dreamfree-logo.png" alt="Dreamfree Navigator" width="220" height="77">
+    </a>
+    <nav aria-label="Main">
+      <a href="youth.html">Find help</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="youth.html#text" class="keep">Text us</a>
+    </nav>
+    <div class="top-right">
+      <a class="btn btn-ghost btn-sm staff-link" href="account.html">Staff sign in</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Free · Community</span>
+      <h1>Upcoming events</h1>
+      <p class="lead">Job fairs, enrollment days, workshops, and food distributions from our partner organizations. Add an event to your calendar, or copy the message to share it.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="filters" role="search" aria-label="Narrow events">
+        <label class="sr-only" for="e-need">Need</label>
+        <select id="e-need" class="field" data-filter="need">
+          <option value="">All needs</option>
+          <option value="Food">Food</option>
+          <option value="Housing">Housing</option>
+          <option value="Mental health">Mental health</option>
+          <option value="Transportation">Rides &amp; transit</option>
+          <option value="Workforce">Jobs &amp; school</option>
+          <option value="Other">Other</option>
+        </select>
+        <label class="sr-only" for="e-zip">ZIP code</label>
+        <input id="e-zip" class="field" data-filter="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Your ZIP code">
+        <label class="sr-only" for="e-age">Your age</label>
+        <select id="e-age" class="field" data-filter="age">
+          <option value="">Any age</option>
+          <option value="15">Under 16</option>
+          <option value="18">18 to 24</option>
+          <option value="25">25 and over</option>
+        </select>
+        <label class="sr-only" for="e-virtual">Format</label>
+        <select id="e-virtual" class="field" data-filter="virtual">
+          <option value="">In person or online</option>
+          <option value="yes">Online only</option>
+          <option value="no">In person only</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:10px;font-size:16px">
+          <input type="checkbox" data-filter="free" style="width:20px;height:20px"> Free only
+        </label>
+      </div>
+      <p class="muted" data-events-msg role="status" style="margin:8px 0 18px">Loading events…</p>
+      <div class="results" data-events></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Dreamfree Navigator · A DreamFreeNow partner tool</span>
+    <span><a href="youth.html">Find help</a> · <a href="index.html">Home</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/events-lib.js"></script>
+<script src="js/events.js"></script>
+</body>
+</html>

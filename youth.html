@@ -25,6 +25,7 @@
     </a>
     <nav aria-label="Main">
       <a href="#needs" aria-current="page">Find help</a>
+      <a href="events.html">Events</a>
       <a href="#text">Text us</a>
       <a href="#navigator">Talk to a person</a>
       <a href="#about" class="keep">Privacy</a>
@@ -156,6 +157,17 @@
     </div>
   </section>
 
+  <!-- UPCOMING EVENTS: approved partner events -->
+  <section id="events-preview" aria-labelledby="ev-h" class="staff-band">
+    <div class="wrap">
+      <span class="eyebrow">Coming up</span>
+      <h2 id="ev-h">Upcoming events</h2>
+      <p class="muted">Job fairs, enrollment days, and workshops from our partners.</p>
+      <div data-upcoming style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px"></div>
+      <p style="margin-top:18px"><a class="btn btn-ghost" href="events.html">See all events</a></p>
+    </div>
+  </section>
+
   <!-- NAVIGATOR: a real person -->
   <section id="navigator" aria-labelledby="nav-h">
     <div class="wrap">
@@ -220,8 +232,12 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script src="js/config.js"></script>
 <script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/events-lib.js"></script>
+<script src="js/events.js"></script>
 <script src="js/listings.js"></script>
 </body>
 </html>
