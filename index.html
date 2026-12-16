@@ -67,34 +67,38 @@
     <div class="wrap">
       <span class="eyebrow">Step 1</span>
       <h2 id="needs-h">What do you need help with?</h2>
-      <p class="muted">Pick one. You can change it any time.</p>
+      <p class="muted">Pick one or more. Tap a tile again to remove it.</p>
 
       <div class="needs" style="margin-top:22px">
-        <a class="need" href="#results" data-need-pick="Food" style="--c:var(--food)">
+        <a class="need" href="#results" role="button" aria-pressed="false" data-need-pick="Food" style="--c:var(--food)">
           <span class="icon" aria-hidden="true">🍎</span>
           <strong>Food</strong>
           <small>Groceries, meals, and food benefits</small>
         </a>
-        <a class="need" href="#results" data-need-pick="Housing" style="--c:var(--housing)">
+        <a class="need" href="#results" role="button" aria-pressed="false" data-need-pick="Housing" style="--c:var(--housing)">
           <span class="icon" aria-hidden="true">🏠</span>
           <strong>Housing</strong>
           <small>A place to stay and rent help</small>
         </a>
-        <a class="need" href="#results" data-need-pick="Mental health" style="--c:var(--mental)">
+        <a class="need" href="#results" role="button" aria-pressed="false" data-need-pick="Mental health" style="--c:var(--mental)">
           <span class="icon" aria-hidden="true">💬</span>
           <strong>Mental health</strong>
           <small>Counseling and someone to talk to</small>
         </a>
-        <a class="need" href="#results" data-need-pick="Transportation" style="--c:var(--transport)">
+        <a class="need" href="#results" role="button" aria-pressed="false" data-need-pick="Transportation" style="--c:var(--transport)">
           <span class="icon" aria-hidden="true">🚌</span>
           <strong>Rides &amp; transit</strong>
           <small>Bus and train passes and ride help</small>
         </a>
-        <a class="need" href="#results" data-need-pick="Workforce" style="--c:var(--workforce)">
+        <a class="need" href="#results" role="button" aria-pressed="false" data-need-pick="Workforce" style="--c:var(--workforce)">
           <span class="icon" aria-hidden="true">💼</span>
           <strong>Jobs &amp; school</strong>
           <small>Training, paid work, GED, and college</small>
         </a>
+      </div>
+
+      <div class="row" style="margin-top:18px">
+        <a class="btn btn-primary" href="#results" data-show-matches>Show my matches</a>
       </div>
 
       <div class="triage">

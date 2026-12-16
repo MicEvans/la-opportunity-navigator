@@ -160,6 +160,7 @@
       if (hay.indexOf(f.q.toLowerCase()) === -1) return false;
     }
     if (f.need && it.need !== f.need) return false;
+    if (f.needs && f.needs.length && f.needs.indexOf(it.need) === -1) return false;
     if (f.todayOnly && it.urgency !== 'crisis' && it.urgency !== 'urgent') return false;
     if (f.age) {
       var a = parseInt(f.age, 10);
@@ -304,6 +305,19 @@
     ]);
   }
 
+  /* Several needs selected: one heading per need, with its own matches. */
+  function renderGrouped(container, needs, f, all, mode, ctx) {
+    container.innerHTML = '';
+    needs.forEach(function (need) {
+      var f2 = Object.assign({}, f, { needs: [need] });
+      var items = sortFreeFirst(all.filter(function (it) { return matches(it, f2); }));
+      var label = need + ' · ' + items.length + (items.length === 1 ? ' program' : ' programs');
+      container.appendChild(h('h3', { style: 'grid-column:1/-1;margin:14px 0 0', text: label }));
+      if (!items.length) { container.appendChild(noMatchesNode(mode)); return; }
+      items.forEach(function (it) { container.appendChild(card(it, mode, ctx)); });
+    });
+  }
+
   function renderCards(container, items, mode, ctx) {
     container.innerHTML = '';
     if (!items.length) { container.appendChild(noMatchesNode(mode)); return; }
@@ -398,7 +412,7 @@
       send: $('[data-send]'),
       sendNote: $('[data-send-note]')
     };
-    var state = { items: [], list: [], today: false };
+    var state = { items: [], list: [], today: false, needs: [] };
 
     function filters() {
       return {
@@ -408,7 +422,8 @@
         area: ui.area ? ui.area.value : '',
         zip: ui.zip ? ui.zip.value.trim() : '',
         freeOnly: !!(ui.free && ui.free.checked),
-        todayOnly: state.today
+        todayOnly: state.today,
+        needs: state.needs
       };
     }
 
@@ -442,7 +457,8 @@
     function draw() {
       var f = filters();
       var shown = sortFreeFirst(state.items.filter(function (it) { return matches(it, f); }));
-      if (ui.grid) renderCards(ui.grid, shown, page, ctx);
+      if (ui.grid && state.needs.length > 1) renderGrouped(ui.grid, state.needs, f, state.items, page, ctx);
+      else if (ui.grid) renderCards(ui.grid, shown, page, ctx);
       if (ui.table) renderRows(ui.table, shown, ctx);
     }
 
@@ -452,10 +468,15 @@
       ui[k].addEventListener('change', draw);
     });
 
-    // Youth need tiles set the need filter instead of only jumping to the results.
+    // Need tiles toggle on and off, so several needs can be chosen at once.
     $all('[data-need-pick]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        if (ui.need) { ui.need.value = a.getAttribute('data-need-pick'); draw(); }
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var need = a.getAttribute('data-need-pick');
+        var at = state.needs.indexOf(need);
+        if (at === -1) state.needs.push(need); else state.needs.splice(at, 1);
+        a.setAttribute('aria-pressed', String(at === -1));
+        draw();
       });
     });
 

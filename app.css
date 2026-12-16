@@ -6,6 +6,10 @@
 .needs.chooser { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .needs.chooser { grid-template-columns: 1fr; } }
 
+/* Need tiles chosen on the front page */
+.need[aria-pressed="true"] { border-color: #4338ca; box-shadow: 0 0 0 4px #c7c7f0; }
+.need[aria-pressed="true"]::after { content: "Selected"; align-self: flex-start; font-weight: 800; font-size: 13px; color: #4338ca; margin-top: auto; }
+
 /* Shared header: skip link, mobile menu, account menu */
 .skip-link { position: absolute; left: -999px; top: 8px; }
 .skip-link:focus { left: 16px; z-index: 20; background: #fff; padding: 8px 12px; border: 2px solid #4338ca; border-radius: 10px; }
