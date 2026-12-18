@@ -485,8 +485,12 @@
 
     // Need tiles toggle on and off, so several needs can be chosen at once.
     $all('[data-need-pick]').forEach(function (a) {
+      a.addEventListener('animationend', function () { a.classList.remove('spin-once'); });
       a.addEventListener('click', function (e) {
         e.preventDefault();
+        a.classList.remove('spin-once');
+        void a.offsetWidth;
+        a.classList.add('spin-once');
         var need = a.getAttribute('data-need-pick');
         var at = state.needs.indexOf(need);
         if (at === -1) state.needs.push(need); else state.needs.splice(at, 1);

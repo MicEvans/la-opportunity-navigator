@@ -83,7 +83,16 @@
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        choose(btn.getAttribute('data-method'), true);
+        var method = btn.getAttribute('data-method');
+        // Spin once, then open the section.
+        if (reduceMotion) { choose(method, true); return; }
+        btn.classList.remove('spin-once');
+        void btn.offsetWidth; // restart the animation
+        btn.classList.add('spin-once');
+        setTimeout(function () {
+          btn.classList.remove('spin-once');
+          choose(method, true);
+        }, 520);
       });
     });
 

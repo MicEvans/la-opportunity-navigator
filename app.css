@@ -6,6 +6,15 @@
 .needs.chooser { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .needs.chooser { grid-template-columns: 1fr; } }
 
+/* One spin when a tile or method button is tapped, before its section opens */
+@keyframes tile-spin {
+  0%   { transform: rotateY(0deg); }
+  50%  { transform: rotateY(180deg) scale(1.04); }
+  100% { transform: rotateY(360deg); }
+}
+.spin-once { animation: tile-spin .6s ease-in-out; backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .spin-once { animation: none; } }
+
 /* Front page: choose how to search */
 .method-q { margin-top: 36px; font-size: clamp(22px, 3vw, 28px); }
 .method-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
