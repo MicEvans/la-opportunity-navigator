@@ -56,7 +56,7 @@
 /* Type box: label on top, a large full-width text area, and Send underneath, all aligned left. */
 .chat-form { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px; justify-items: stretch; }
 .chat-form .type-label { font: 900 22px var(--font-head); color: #000; }
-.chat-form #chat-input { width: 100%; min-height: 150px; font: 600 19px/1.5 var(--font); padding: 16px 20px; border-width: 3px; resize: vertical; }
+.chat-form #chat-input { width: 100%; min-height: 220px; font: 600 19px/1.5 var(--font); padding: 16px 20px; border-width: 3px; resize: vertical; }
 .chat-form #chat-input::placeholder { color: #4b4b5c; }
 .chat-form .btn { justify-self: start; min-height: 60px; padding: 0 32px; font-size: 19px; }
 @media (prefers-reduced-motion: reduce) { .chat-log { scroll-behavior: auto; } }

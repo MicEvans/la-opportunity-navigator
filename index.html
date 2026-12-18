@@ -51,6 +51,11 @@
       <p class="muted" style="max-width:680px">I'm an AI assistant. Please don't share your name or private details. This isn't a crisis line. Tap the needs that fit, or type them.</p>
       <div class="chat-card">
         <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation with the assistant"></div>
+        <form class="chat-form" data-chat-form>
+          <label class="type-label" for="chat-input">Type what you need</label>
+          <textarea id="chat-input" class="field" rows="4" maxlength="500" placeholder="For example: I need food and a bus pass"></textarea>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
         <div class="chat-chips" role="group" aria-label="Your needs">
           <button type="button" class="chat-chip" data-chip="Food" aria-pressed="false">Food</button>
           <button type="button" class="chat-chip" data-chip="Housing" aria-pressed="false">Housing</button>
@@ -59,11 +64,7 @@
           <button type="button" class="chat-chip" data-chip="Workforce" aria-pressed="false">Jobs &amp; school</button>
           <button type="button" class="btn btn-accent btn-sm" data-chat-done>Done, show my matches</button>
         </div>
-        <form class="chat-form" data-chat-form>
-          <label class="type-label" for="chat-input">Type what you need</label>
-          <textarea id="chat-input" class="field" rows="4" maxlength="500" placeholder="For example: I need food and a bus pass"></textarea>
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
+
         <p class="notice" data-chat-note role="status" hidden></p>
       </div>
     </div>
