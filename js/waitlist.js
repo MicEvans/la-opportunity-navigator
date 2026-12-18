@@ -22,11 +22,14 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = $('#wl-name').value.trim();
+      var first = $('#wl-first').value.trim();
+      var last = $('#wl-last').value.trim();
+      var name = (first + ' ' + last).trim();
       var contact = $('#wl-contact').value.trim();
       var consent = $('#wl-consent').checked;
 
-      if (!name || name.length > 80) { say('Enter your first name (80 characters or fewer).', true); return; }
+      if (!first || !last) { say('Enter your first and last name.', true); return; }
+      if (name.length > 80) { say('Your name is too long. Please shorten it.', true); return; }
       var type = isEmail(contact) ? 'email' : (isPhone(contact) ? 'phone' : null);
       if (!type) { say('Enter a valid email address or mobile number.', true); return; }
       if (!consent) { say('Tick the box so we can contact you about the launch.', true); return; }
