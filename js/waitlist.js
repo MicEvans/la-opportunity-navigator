@@ -37,7 +37,7 @@
 
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
-      NA.client().from('waitlist').insert({ name: name, contact: contact, contact_type: type, source: 'front-page' })
+      NA.client().from('waitlist').insert({ name: name, first_name: first, last_name: last, contact: contact, contact_type: type, source: 'front-page' })
         .then(function (res) {
           if (res.error) throw res.error;
           form.reset();
