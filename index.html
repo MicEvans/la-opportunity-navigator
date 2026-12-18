@@ -203,14 +203,14 @@
       <div class="phone" aria-label="Example text conversation">
         <div class="screen">
           <div class="screen-head">
-            <div class="avatar" aria-hidden="true">ON</div>
+            <div class="avatar" aria-hidden="true">RN</div>
             <div>
-              <strong>LA Navigator</strong>
+              <strong>Resource Navigator</strong>
               <small>Text · Reply STOP to end</small>
             </div>
           </div>
           <div class="thread">
-            <div class="bubble bot">Hi! This is LA Navigator. It's free and private. What's the most urgent thing right now?</div>
+            <div class="bubble bot">Hi! This is Resource Navigator. It's free and private. What's the most urgent thing right now?</div>
             <div class="quick"><span class="chip">Food</span><span class="chip">Place to stay</span><span class="chip">Ride</span></div>
             <div class="bubble me">Food</div>
             <div class="bubble bot">Got it. What ZIP code are you in?</div>
@@ -226,20 +226,21 @@
     </div>
     <div class="wrap split">
       <div>
-        <span class="eyebrow">Text us</span>
-        <h2 id="text-h">Get help by text</h2>
-        <p class="muted">No app needed. Save our number and text when you're ready.</p>
-        <p style="font-family:var(--font-head);font-size:28px;font-weight:900;color:var(--brand);margin:16px 0">Text “HELP” to <span data-sms>[SMS number]</span></p>
-        <p class="muted" style="font-size:15px">By texting, you agree to get messages about services you asked for. Message and data rates may apply. Reply STOP to end or HELP for help. This is not a crisis line.</p>
+        <span class="eyebrow">Coming soon</span>
+        <h2 id="text-h">Text messaging is coming soon</h2>
+        <p class="muted" style="max-width:520px">We're preparing to send program information by text message. Join the waitlist and we'll let you know when it's live. Until then, use the directory above, or call 211 for help now.</p>
       </div>
-      <form class="card" onsubmit="return false" aria-label="Text signup">
-        <h3>Want a reminder text later?</h3>
-        <label for="phone" class="muted" style="font-size:15px">Mobile number (optional)</label>
-        <input id="phone" class="field" type="tel" placeholder="(___) ___-____" style="margin:8px 0 14px">
+      <form class="card" data-waitlist-form aria-label="Join the text messaging waitlist">
+        <h3>Join the waitlist</h3>
+        <label for="wl-name" style="font-size:15px">First name</label>
+        <input id="wl-name" class="field" type="text" maxlength="80" autocomplete="given-name" required style="margin:8px 0 14px">
+        <label for="wl-contact" style="font-size:15px">Email or mobile number</label>
+        <input id="wl-contact" class="field" type="text" maxlength="120" autocomplete="email" placeholder="you@example.org or (___) ___-____" required style="margin:8px 0 14px">
         <label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;margin-bottom:16px;font-weight:600">
-          <input type="checkbox" style="margin-top:4px;width:20px;height:20px"> <span>Yes, text me reminders about these services. Not required to use this site.</span>
+          <input id="wl-consent" type="checkbox" style="margin-top:4px;width:20px;height:20px" required> <span>Contact me about the launch of text messaging. We only store what is above.</span>
         </label>
-        <button class="btn btn-primary" type="submit" style="width:100%">Send me reminders</button>
+        <button class="btn btn-primary" type="submit" style="width:100%">Join the waitlist</button>
+        <p class="notice" data-waitlist-msg role="status" hidden style="margin-top:14px"></p>
       </form>
     </div>
   </section>
@@ -284,5 +285,6 @@
   })();
 </script><script src="js/chat.js"></script>
 <script src="js/method.js"></script>
+<script src="js/waitlist.js"></script>
 </body>
 </html>
