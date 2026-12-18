@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A2UI Lit Test – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">TEST PAGE: Not linked from the site. Checks whether the Google A2UI Lit renderer works here.</div>
+
+<main id="main" style="padding:24px 16px;max-width:900px;margin:0 auto">
+  <h1 style="font-size:28px">A2UI Lit renderer test</h1>
+  <p class="muted">Renderer: @a2ui/lit 0.17.0, loaded from jsDelivr. A sample program card is built from the protocol messages below.</p>
+
+  <div id="status" class="notice" role="status" style="margin:16px 0">Loading the renderer…</div>
+  <div id="surface-host" class="card" style="min-height:120px"></div>
+
+  <details style="margin-top:16px">
+    <summary style="font-weight:800;cursor:pointer">Protocol messages sent (JSON)</summary>
+    <pre id="messages" style="white-space:pre-wrap;background:#f6f5fc;padding:12px;border-radius:12px;font-size:13px"></pre>
+  </details>
+</main>
+
+<script type="module">
+  const statusEl = document.getElementById('status');
+  const host = document.getElementById('surface-host');
+  const messagesEl = document.getElementById('messages');
+  const say = (text, bad) => { statusEl.textContent = text; statusEl.style.background = bad ? '#ffe3e0' : '#ededff'; };
+
+  // A sample program card, built only from data in the verified-list format.
+  const SURFACE = 'program-card';
+  const messages = [
+    { version: '1.0', createSurface: { surfaceId: SURFACE, catalogId: 'basic' } },
+    {
+      version: '1.0',
+      updateComponents: {
+        surfaceId: SURFACE,
+        components: [
+          { id: 'root', component: 'Column', children: ['name', 'org', 'hours', 'phone'] },
+          { id: 'name', component: 'Text', text: 'Free groceries · Pacoima (sample)' },
+          { id: 'org', component: 'Text', text: 'Lighthouse Christian Fellowship Church' },
+          { id: 'hours', component: 'Text', text: 'Hours: Mon to Fri 9am to 5pm' },
+          { id: 'phone', component: 'Text', text: 'Call: (323) 630-1122' }
+        ]
+      }
+    }
+  ];
+  messagesEl.textContent = JSON.stringify(messages, null, 2);
+
+  try {
+    await import('https://cdn.jsdelivr.net/npm/@a2ui/lit@0.17.0/+esm');
+    const { MessageProcessor } = await import('https://cdn.jsdelivr.net/npm/@a2ui/web_core@0.17.0/+esm');
+    const catalogModule = await import('https://cdn.jsdelivr.net/npm/@a2ui/web_core@0.17.0/catalogs/basic/v1/+esm');
+    const basicCatalog = catalogModule.basicCatalog;
+
+    const processor = new MessageProcessor([basicCatalog]);
+    processor.onSurfaceCreated((surface) => {
+      if (surface.id !== SURFACE) return;
+      const el = document.createElement('a2ui-surface');
+      el.surface = surface;
+      host.innerHTML = '';
+      host.appendChild(el);
+      say('Renderer loaded. The sample card below was drawn by @a2ui/lit.');
+    });
+    processor.processMessages(messages);
+  } catch (err) {
+    say('The renderer did not load or draw. Error: ' + (err && err.message ? err.message : String(err)), true);
+  }
+</script>
+
+</body>
+</html>
