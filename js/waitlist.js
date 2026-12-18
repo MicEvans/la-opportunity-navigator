@@ -37,13 +37,15 @@
 
       var btn = form.querySelector('button[type="submit"]');
       btn.disabled = true;
+      say('Sending…', false);
       NA.client().from('waitlist').insert({ name: name, first_name: first, last_name: last, contact: contact, contact_type: type, source: 'front-page' })
         .then(function (res) {
           if (res.error) throw res.error;
           form.reset();
           say('Thank you! We will let you know when text messaging is live.', false);
         })
-        .catch(function () {
+        .catch(function (err) {
+          console.error('Waitlist save failed:', err);
           say('We could not save that. Please try again in a few minutes.', true);
         })
         .then(function () { btn.disabled = false; });
