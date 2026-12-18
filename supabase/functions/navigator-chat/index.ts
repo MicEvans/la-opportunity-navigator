@@ -1,0 +1,164 @@
+// navigator-chat: AI chat for the Dreamfree Navigator home page.
+// Order of work: origin check -> input check -> crisis check (no model call) -> limits ->
+// program matching (code, from the verified sheet) -> Claude (Haiku 5.5) -> reply cleaning.
+// If anything fails, the visitor gets a guided, no-AI reply. Nothing here stores message text.
+import Anthropic from "npm:@anthropic-ai/sdk@1.17.0";
+import * as L from "./lib.mjs";
+
+const ALLOWED_ORIGIN = Deno.env.get("ALLOWED_ORIGIN") ?? "https://micevans.github.io";
+const CHAT_ENABLED = (Deno.env.get("CHAT_ENABLED") ?? "true") === "true";
+const DAILY_CAP = parseInt(Deno.env.get("DAILY_CAP") ?? "1500", 10);
+const SHEET_CSV_URL = Deno.env.get("SHEET_CSV_URL") ?? "";
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const SALT = Deno.env.get("CHAT_SALT") ?? "change-this-salt";
+const MODEL = "claude-haiku-5-5";
+const VISITOR_LIMIT = 20;   // AI replies per visitor per hour
+const WINDOW_MINUTES = 60;
+
+let sheetCache: { at: number; rows: Record<string, string>[] } | null = null;
+
+function corsHeaders(): Record<string, string> {
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Headers": "content-type, apikey, authorization",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin"
+  };
+}
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders(), "content-type": "application/json; charset=utf-8" }
+  });
+}
+
+async function rpc(name: string, args: Record<string, unknown>): Promise<unknown> {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: "POST",
+    headers: { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify(args)
+  });
+  if (!res.ok) throw new Error(`rpc ${name} failed: ${res.status}`);
+  return res.json();
+}
+
+async function sha256Hex(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// The verified sheet, cached for five minutes.
+async function loadRows(): Promise<Record<string, string>[]> {
+  if (sheetCache && Date.now() - sheetCache.at < 5 * 60 * 1000) return sheetCache.rows;
+  if (!SHEET_CSV_URL) return [];
+  const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+  if (!res.ok) throw new Error("sheet unavailable");
+  const rows = L.parseCsv(await res.text());
+  sheetCache = { at: Date.now(), rows };
+  return rows;
+}
+
+function guidedReply(lang: string, selection: unknown, extra: Record<string, unknown> = {}) {
+  const text = lang === "es"
+    ? "El asistente no está disponible en este momento. Puedes elegir tus necesidades arriba y ver los programas abajo."
+    : "The assistant is taking a break. You can still pick your needs above and see the matches below.";
+  return { aiAvailable: false, text, selection, crisis: false, offerNavigator: true, ...extra };
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders() });
+  if (req.headers.get("origin") !== ALLOWED_ORIGIN) return json({ error: "This service is not available from this site." }, 403);
+  if (req.method !== "POST") return json({ error: "Use POST." }, 405);
+
+  let body: any;
+  try { body = await req.json(); } catch { return json({ error: "Send a JSON body." }, 400); }
+  const problem = L.validateRequest(body);
+  if (problem) return json({ error: problem }, 400);
+
+  const lang = body.lang === "es" ? "es" : "en";
+  const selection = L.mergeSelection({ needs: [] }, body.selection || {});
+  const latest: string = body.messages[body.messages.length - 1].content;
+
+  // Safety first: fixed script, no model call, no counters.
+  if (L.detectCrisis(latest)) return json({ ...L.crisisReply(lang), selection, aiAvailable: true, text: L.crisisReply(lang).text }, 200);
+
+  if (!CHAT_ENABLED) return json(guidedReply(lang, selection, { reason: "disabled" }));
+
+  // Limits: per visitor (hashed) and a rolling daily cap for everyone.
+  const ip = (req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const ua = req.headers.get("user-agent") ?? "";
+  const visitor = await sha256Hex(`${SALT}|${ip}|${ua}`);
+  try {
+    const okVisitor = await rpc("chat_check_limit", { p_bucket: `v:${visitor}`, p_limit: VISITOR_LIMIT, p_window_minutes: WINDOW_MINUTES });
+    if (okVisitor !== true) {
+      return json(guidedReply(lang, selection, {
+        reason: "visitor_limit",
+        text: lang === "es"
+          ? "Llegaste al límite del chat por ahora. Puedes seguir viendo los programas arriba. Intenta de nuevo en una hora, o habla con un Navigator."
+          : "You've reached the chat limit for now. You can still see the matches above. Try again in an hour, or talk to a Navigator."
+      }));
+    }
+    const okDay = await rpc("chat_check_limit", { p_bucket: "day:all", p_limit: DAILY_CAP, p_window_minutes: 1440 });
+    if (okDay !== true) return json(guidedReply(lang, selection, { reason: "daily_cap" }));
+  } catch {
+    return json(guidedReply(lang, selection, { reason: "limits_unavailable" }));
+  }
+
+  // Programs come from the verified sheet, chosen by code.
+  let candidates: ReturnType<typeof L.candidatesFor> = [];
+  try {
+    candidates = L.candidatesFor(await loadRows(), selection);
+  } catch {
+    return json(guidedReply(lang, selection, { reason: "sheet_unavailable" }));
+  }
+
+  try {
+    const client = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") ?? "" });
+    const msg = await client.messages.create({
+      model: MODEL,
+      max_tokens: 500,
+      output_config: { effort: "low" },
+      system: `${L.systemPrompt(lang)}\n\n${L.candidateBlock(candidates)}`,
+      tools: [{
+        name: "update_selection",
+        description: "Record the needs the visitor mentioned, using only the allowed values.",
+        strict: true,
+        input_schema: {
+          type: "object",
+          properties: {
+            needs: { type: "array", items: { type: "string", enum: L.NEEDS } },
+            age_group: { type: ["string", "null"], enum: [...L.AGE_GROUPS, null] },
+            zip: { type: ["string", "null"] }
+          },
+          required: ["needs", "age_group", "zip"],
+          additionalProperties: false
+        }
+      }],
+      tool_choice: { type: "auto" },
+      messages: body.messages.slice(-8).map((m: { role: "user" | "assistant"; content: string }) => ({ role: m.role, content: m.content }))
+    });
+
+    await rpc("chat_record_usage", { p_input: msg.usage.input_tokens, p_output: msg.usage.output_tokens }).catch(() => null);
+
+    if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") {
+      return json(guidedReply(lang, selection, { reason: msg.stop_reason }));
+    }
+
+    let updated = selection;
+    for (const block of msg.content) {
+      if (block.type === "tool_use" && block.name === "update_selection") {
+        updated = L.mergeSelection(updated, block.input as Record<string, unknown>);
+      }
+    }
+    const said = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n").trim();
+    const text = L.sanitizeReply(said || (lang === "es" ? "Estos son los programas para lo que elegiste." : "Here are the programs for what you chose."), candidates);
+    return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: false, matches: candidates.length });
+  } catch (err) {
+    // Log the error type only, never message text.
+    console.error("chat model call failed:", err instanceof Anthropic.APIError ? `API ${err.status}` : "unknown");
+    return json(guidedReply(lang, selection, { reason: "model_unavailable" }));
+  }
+});

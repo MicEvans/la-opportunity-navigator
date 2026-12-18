@@ -62,6 +62,31 @@
     </div>
   </section>
 
+  <!-- HELPER: AI chat that sets the needs below -->
+  <section id="helper" aria-labelledby="helper-h">
+    <div class="wrap">
+      <span class="eyebrow">Step 1 of 2 · Your needs</span>
+      <h2 id="helper-h">Tell us what is going on</h2>
+      <p class="muted" style="max-width:680px">I'm an AI assistant. Please don't share your name or private details. This isn't a crisis line. Tap the needs that fit, or type them.</p>
+      <div class="chat-card">
+        <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation with the assistant"></div>
+        <div class="chat-chips" role="group" aria-label="Your needs">
+          <button type="button" class="chat-chip" data-chip="Food" aria-pressed="false">Food</button>
+          <button type="button" class="chat-chip" data-chip="Housing" aria-pressed="false">Housing</button>
+          <button type="button" class="chat-chip" data-chip="Mental health" aria-pressed="false">Mental health</button>
+          <button type="button" class="chat-chip" data-chip="Transportation" aria-pressed="false">Rides &amp; transit</button>
+          <button type="button" class="chat-chip" data-chip="Workforce" aria-pressed="false">Jobs &amp; school</button>
+          <button type="button" class="btn btn-accent btn-sm" data-chat-done>Done, show my matches</button>
+        </div>
+        <form class="chat-form" data-chat-form>
+          <label class="sr-only" for="chat-input">Type what you need</label>
+          <input id="chat-input" class="field" type="text" maxlength="500" placeholder="For example: I need food and a bus pass" autocomplete="off">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+        <p class="notice" data-chat-note role="status" hidden></p>
+      </div>
+    </div>
+  </section>
   <!-- NEEDS: picking a tile filters the results below -->
   <section id="needs" aria-labelledby="needs-h">
     <div class="wrap">
@@ -249,5 +274,6 @@
       document.querySelectorAll('[data-staff-signedin]').forEach(function (el) { el.hidden = false; });
     });
   })();
-</script></body>
+</script><script src="js/chat.js"></script>
+</body>
 </html>

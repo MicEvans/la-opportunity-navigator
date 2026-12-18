@@ -19,6 +19,8 @@ window.NAV_CONFIG = {
   // data is protected by row-level security. Never put the "service_role" key here.
   supabaseUrl: "https://jxyurilswxuyddcamemz.supabase.co",
   supabaseKey: "sb_publishable_gJt5WHVMdz9xWmrakOOojA_0Ra2u3Eh",
+  // AI chat on the front page (Supabase Edge Function). Leave empty to run without the AI.
+  chatUrl: "https://jxyurilswxuyddcamemz.supabase.co/functions/v1/navigator-chat",
   // Public address of the site. Password reset emails return here.
   siteUrl: "https://micevans.github.io/la-opportunity-navigator/",
 
