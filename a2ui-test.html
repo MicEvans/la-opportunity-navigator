@@ -34,11 +34,11 @@
   // A sample program card, built only from data in the verified-list format.
   const SURFACE = 'program-card';
   const messages = [
-    { version: '1.0', createSurface: { surfaceId: SURFACE, catalogId: 'basic' } },
     {
       version: '1.0',
-      updateComponents: {
+      createSurface: {
         surfaceId: SURFACE,
+        catalogId: 'basic',
         components: [
           { id: 'root', component: 'Column', children: ['name', 'org', 'hours', 'phone'] },
           { id: 'name', component: 'Text', text: 'Free groceries · Pacoima (sample)' },
