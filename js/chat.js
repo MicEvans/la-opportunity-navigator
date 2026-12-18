@@ -194,6 +194,16 @@
     var done_ = $('[data-chat-done]');
     if (done_) done_.addEventListener('click', done);
 
+    var typed = $('#chat-input');
+    if (typed) typed.addEventListener('keydown', function (e) {
+      // Enter sends; Shift+Enter starts a new line.
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        var form = $('[data-chat-form]');
+        if (form && form.requestSubmit) form.requestSubmit(); else if (form) form.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+
     var form = $('[data-chat-form]');
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
