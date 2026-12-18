@@ -6,6 +6,7 @@
 <title>Find Help – Dreamfree Navigator (Youth)</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="app.css">
+<script>document.documentElement.classList.add("js-methods");</script>
 </head>
 <body data-page="youth">
 
@@ -22,48 +23,28 @@
 
 <main id="main">
 
-  <!-- HERO: one bold statement, one action -->
-  <section class="hero">
-    <div class="wrap grid">
-      <div>
-        <span class="eyebrow">Free · Private · LA County</span>
-        <h1>You don't have to figure this out alone.</h1>
-        <p class="lead">Tell us what you need. We'll show you real places that can help, close to you, with the next step.</p>
-        <div class="actions">
-          <a class="btn btn-accent" href="#needs">Find help now</a>
-          <a class="btn btn-ghost" href="#text">Text us instead</a>
-        </div>
-        <p class="hint">No sign-up. Stop any time. You can also ask for a real person.</p>
+  <!-- HERO: headline and the two ways to search -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <span class="eyebrow">Free · Private · LA County</span>
+      <h1 id="hero-h">You don't have to figure this out alone.</h1>
+      <p class="lead">Tell us what you need. We'll show you real places that can help, close to you, with the next step.</p>
+      <h2 class="method-q">How would you like to look for help?</h2>
+      <div class="method-buttons" role="group" aria-label="How to search">
+        <button type="button" class="method-btn" data-method="chat" aria-pressed="false" aria-controls="helper">
+          <span class="method-title">Chat with our assistant</span>
+          <span class="method-sub">Tell us what is going on in your own words. English or Spanish.</span>
+        </button>
+        <button type="button" class="method-btn" data-method="directory" aria-pressed="false" aria-controls="needs">
+          <span class="method-title">Browse the directory</span>
+          <span class="method-sub">Pick the needs that fit and see programs right away.</span>
+        </button>
       </div>
-
-      <!-- Phone preview -->
-      <div class="phone" aria-label="Example text conversation">
-        <div class="screen">
-          <div class="screen-head">
-            <div class="avatar" aria-hidden="true">ON</div>
-            <div>
-              <strong>LA Navigator</strong>
-              <small>Text · Reply STOP to end</small>
-            </div>
-          </div>
-          <div class="thread">
-            <div class="bubble bot">Hi! This is LA Navigator. It's free and private. What's the most urgent thing right now?</div>
-            <div class="quick"><span class="chip">Food</span><span class="chip">Place to stay</span><span class="chip">Ride</span></div>
-            <div class="bubble me">Food</div>
-            <div class="bubble bot">Got it. What ZIP code are you in?</div>
-            <div class="bubble me">91331</div>
-            <div class="match"><b>Free groceries · Pacoima</b>Pick up food, no ID needed. Call to confirm hours.</div>
-            <div class="match" style="border-left-color:var(--food)"><b>Food benefits (CalFresh)</b>Apply online in about 15 minutes.</div>
-            <div class="quick"><span class="chip">MORE</span><span class="chip">TALK TO SOMEONE</span></div>
-          </div>
-          <div class="composer">Text a message…</div>
-        </div>
-      </div>
+      <p class="hint">No sign-up. Stop any time. <a href="#text">Text us instead</a> · <a href="#navigator">Talk to a person</a></p>
     </div>
   </section>
-
   <!-- HELPER: AI chat that sets the needs below -->
-  <section id="helper" aria-labelledby="helper-h">
+  <section id="helper" aria-labelledby="helper-h" data-method-panel="chat">
     <div class="wrap">
       <span class="eyebrow">Step 1 of 2 · Your needs</span>
       <h2 id="helper-h">Tell us what is going on</h2>
@@ -88,7 +69,7 @@
     </div>
   </section>
   <!-- NEEDS: picking a tile filters the results below -->
-  <section id="needs" aria-labelledby="needs-h">
+  <section id="needs" aria-labelledby="needs-h" data-method-panel="directory">
     <div class="wrap">
       <span class="eyebrow">Step 1</span>
       <h2 id="needs-h">What do you need help with?</h2>
@@ -134,7 +115,7 @@
   </section>
 
   <!-- MATCHED RESULTS (filled from the Google Sheet by js/listings.js) -->
-  <section id="results" class="staff-band" aria-labelledby="res-h">
+  <section id="results" class="staff-band" aria-labelledby="res-h" data-method-panel="chat directory">
     <div class="wrap">
       <span class="eyebrow">Step 2</span>
       <h2 id="res-h">Places that may fit you</h2>
@@ -165,7 +146,7 @@
       </div>
 
       <div class="notice" data-status hidden style="margin-bottom:14px"></div>
-      <div class="results" data-results></div>
+      <div class="results" data-results data-require-needs></div>
     </div>
   </section>
 
@@ -216,6 +197,33 @@
 
   <!-- TEXT SIGN-UP -->
   <section id="text" aria-labelledby="text-h" class="staff-band">
+    <div class="wrap">
+      <div class="phone-wrap">
+      <!-- Phone preview -->
+      <div class="phone" aria-label="Example text conversation">
+        <div class="screen">
+          <div class="screen-head">
+            <div class="avatar" aria-hidden="true">ON</div>
+            <div>
+              <strong>LA Navigator</strong>
+              <small>Text · Reply STOP to end</small>
+            </div>
+          </div>
+          <div class="thread">
+            <div class="bubble bot">Hi! This is LA Navigator. It's free and private. What's the most urgent thing right now?</div>
+            <div class="quick"><span class="chip">Food</span><span class="chip">Place to stay</span><span class="chip">Ride</span></div>
+            <div class="bubble me">Food</div>
+            <div class="bubble bot">Got it. What ZIP code are you in?</div>
+            <div class="bubble me">91331</div>
+            <div class="match"><b>Free groceries · Pacoima</b>Pick up food, no ID needed. Call to confirm hours.</div>
+            <div class="match" style="border-left-color:var(--food)"><b>Food benefits (CalFresh)</b>Apply online in about 15 minutes.</div>
+            <div class="quick"><span class="chip">MORE</span><span class="chip">TALK TO SOMEONE</span></div>
+          </div>
+          <div class="composer">Text a message…</div>
+        </div>
+      </div>
+      </div>
+    </div>
     <div class="wrap split">
       <div>
         <span class="eyebrow">Text us</span>
@@ -275,5 +283,6 @@
     });
   })();
 </script><script src="js/chat.js"></script>
+<script src="js/method.js"></script>
 </body>
 </html>

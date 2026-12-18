@@ -49,5 +49,18 @@ check('board has six columns', cols.length === 6);
 check('board column holds its items', cols[0].status === 'referred' && cols[0].items.length === 2);
 check('newest first within a column', new Date(cols[0].items[0].updated_at) >= new Date(cols[0].items[1].updated_at));
 
+// Method choice from the web address.
+check('#chat opens the chat method', S.methodFromHash('#chat') === 'chat');
+check('#directory opens the directory method', S.methodFromHash('#directory') === 'directory');
+check('method names are case-insensitive', S.methodFromHash('#CHAT') === 'chat');
+check('other anchors give no method', S.methodFromHash('#results') === null && S.methodFromHash('') === null);
+check('no hash gives no method', S.methodFromHash(undefined) === null);
+
+// Results prompt: only when the grid requires needs and none are chosen.
+check('prompt shows when required and no needs chosen', S.shouldPromptForNeeds([], true) === true);
+check('prompt hidden once a need is chosen', S.shouldPromptForNeeds(['Food'], true) === false);
+check('prompt hidden when not required', S.shouldPromptForNeeds([], false) === false);
+check('missing needs counts as none chosen', S.shouldPromptForNeeds(undefined, true) === true);
+
 console.log(failures === 0 ? '\nAll checks passed.' : `\n${failures} check(s) failed.`);
 process.exitCode = failures === 0 ? 0 : 1;

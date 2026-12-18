@@ -305,6 +305,18 @@
     ]);
   }
 
+  /* Shown before any need is chosen, when the grid requires one. */
+  function renderNeedsPrompt(container, onShowAll) {
+    container.innerHTML = '';
+    var all = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Show everything' });
+    all.addEventListener('click', onShowAll);
+    container.appendChild(h('div', { class: 'card', style: 'grid-column:1/-1' }, [
+      h('h3', { text: 'Choose a need to see matches' }),
+      h('p', { class: 'muted', style: 'margin:0', text: 'Tap one or more needs above. Or show every program.' }),
+      h('div', { class: 'row' }, [all])
+    ]));
+  }
+
   /* Several needs selected: one heading per need, with its own matches. */
   function renderGrouped(container, needs, f, all, mode, ctx) {
     container.innerHTML = '';
@@ -457,7 +469,10 @@
     function draw() {
       var f = filters();
       var shown = sortFreeFirst(state.items.filter(function (it) { return matches(it, f); }));
-      if (ui.grid && state.needs.length > 1) renderGrouped(ui.grid, state.needs, f, state.items, page, ctx);
+      var needsFirst = ui.grid && root.NavSite && root.NavSite.shouldPromptForNeeds
+        && root.NavSite.shouldPromptForNeeds(state.needs, ui.grid.hasAttribute('data-require-needs'));
+      if (needsFirst) renderNeedsPrompt(ui.grid, function () { ui.grid.removeAttribute('data-require-needs'); draw(); });
+      else if (ui.grid && state.needs.length > 1) renderGrouped(ui.grid, state.needs, f, state.items, page, ctx);
       else if (ui.grid) renderCards(ui.grid, shown, page, ctx);
       if (ui.table) renderRows(ui.table, shown, ctx);
     }

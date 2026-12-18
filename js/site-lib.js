@@ -62,7 +62,22 @@
     });
   }
 
+  /* "#chat" or "#directory" opens that method. Anything else returns null. */
+  function methodFromHash(hash) {
+    var h = String(hash || '').replace(/^#/, '').toLowerCase();
+    if (h === 'chat') return 'chat';
+    if (h === 'directory') return 'directory';
+    return null;
+  }
+
+  /* The results prompt shows instead of every program when the grid requires a choice of needs. */
+  function shouldPromptForNeeds(needs, requireNeeds) {
+    return !!requireNeeds && (!Array.isArray(needs) || needs.length === 0);
+  }
+
   root.NavSite = {
+    methodFromHash: methodFromHash,
+    shouldPromptForNeeds: shouldPromptForNeeds,
     STATUSES: STATUSES,
     FOLLOW_UP_DAYS: FOLLOW_UP_DAYS,
     RETURN_PAGES: RETURN_PAGES,
