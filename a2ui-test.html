@@ -52,6 +52,8 @@
   messagesEl.textContent = JSON.stringify(messages, null, 2);
 
   try {
+    // Variant: this time, name the catalog on every component, as in the renderer examples.
+    const addCatalog = (cid) => messages[0].createSurface.components.forEach(c => { c.catalogId = cid; });
     await import('https://cdn.jsdelivr.net/npm/@a2ui/lit@0.17.0/+esm');
     const { MessageProcessor } = await import('https://cdn.jsdelivr.net/npm/@a2ui/web_core@0.17.0/+esm');
     const catalogModule = await import('https://cdn.jsdelivr.net/npm/@a2ui/web_core@0.17.0/catalogs/basic/v1/+esm');
@@ -59,6 +61,7 @@
 
     // The surface must name the catalog by its own ID, not by a short name.
     messages[0].createSurface.catalogId = basicCatalog.id;
+    addCatalog(basicCatalog.id);
     messagesEl.textContent = JSON.stringify(messages, null, 2);
 
     const processor = new MessageProcessor([basicCatalog]);
