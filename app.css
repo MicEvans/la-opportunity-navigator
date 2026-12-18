@@ -54,6 +54,9 @@
 .chat-chip[aria-pressed="true"] { background: #4338ca; color: #fff; }
 .chat-chip:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
 .chat-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin-top: 8px; }
+.chat-form .type-label { grid-column: 1 / -1; font: 900 22px var(--font-head); color: #000; }
+.chat-form #chat-input { grid-column: 1; }
+.chat-form .btn { grid-column: 2; }
 .chat-form #chat-input { min-height: 68px; font-size: 19px; padding: 0 20px; border-width: 3px; }
 .chat-form #chat-input::placeholder { color: #4b4b5c; }
 .chat-form .btn { min-height: 68px; padding: 0 28px; font-size: 19px; }
