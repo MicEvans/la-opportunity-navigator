@@ -95,6 +95,38 @@
     });
   }
 
+  /* Program cards under a reply. Built from the verified fields only, with text set by textContent. */
+  function programCard(p) {
+    var color = 'var(--' + ({ Food: 'food', Housing: 'housing', 'Mental health': 'mental', Transportation: 'transport', Workforce: 'workforce' }[p.need] || 'brand') + ')';
+    var tel = p.phone ? 'tel:' + String(p.phone).replace(/[^\d+]/g, '') : null;
+    var web = /^https:\/\//i.test(p.website || '') ? p.website : null;
+    var src = /^https:\/\//i.test(p.source_url || '') ? p.source_url : null;
+    return h('article', { class: 'card res', style: '--c:' + color }, [
+      h('h3', { text: p.name || 'Program' }),
+      p.organization ? h('p', { class: 'muted', style: 'margin:0', text: p.organization }) : null,
+      h('div', { class: 'tags' }, [
+        p.need ? h('span', { class: 'tag', style: '--c:' + color, text: p.need }) : null,
+        p.cost ? h('span', { class: 'tag', style: '--c:' + color, text: p.cost === 'free' ? 'Free' : (p.cost === 'low' ? 'Low cost' : 'Paid') }) : null
+      ].filter(Boolean)),
+      p.hours ? h('p', { class: 'muted', style: 'font-size:14px;margin:0', text: 'Hours: ' + p.hours }) : null,
+      p.description ? h('p', { style: 'margin:8px 0 0', text: p.description }) : null,
+      h('div', { class: 'row' }, [
+        tel ? h('a', { class: 'btn btn-primary btn-sm', href: tel, text: 'Call ' + p.phone }) : null,
+        web ? h('a', { class: 'btn btn-ghost btn-sm', href: web, target: '_blank', rel: 'noopener noreferrer', text: 'Website' }) : null,
+        src ? h('a', { class: 'verified', href: src, target: '_blank', rel: 'noopener noreferrer', text: 'Source' }) : null
+      ].filter(Boolean))
+    ].filter(Boolean));
+  }
+
+  function showPrograms(list) {
+    var log = $('[data-chat-log]');
+    if (!log || !Array.isArray(list) || !list.length) return;
+    var grid = h('div', { class: 'results', style: 'margin-top:8px' });
+    list.slice(0, 5).forEach(function (p) { grid.appendChild(programCard(p)); });
+    log.appendChild(h('div', { class: 'chat-row' }, [grid]));
+    grid.scrollIntoView({ block: 'nearest' });
+  }
+
   function showReply(reply) {
     if (!reply) { guidedNote('unavailable'); return; }
     if (reply.reason === 'visitor_limit' || reply.reason === 'daily_cap') guidedNote(reply.reason);
@@ -103,6 +135,7 @@
       extra = h('a', { class: 'btn btn-accent btn-sm', href: '#navigator', text: 'Talk to a Navigator' });
     }
     addMessage('bot', reply.text || '', extra);
+    showPrograms(reply.programs);
     remember('assistant', reply.text || '');
     if (Array.isArray(reply.selection && reply.selection.needs)) setNeeds(reply.selection.needs);
     if (reply.aiAvailable === false && !reply.reason) guidedNote('unavailable');

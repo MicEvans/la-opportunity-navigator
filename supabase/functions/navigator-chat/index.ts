@@ -174,7 +174,12 @@ Deno.serve(async (req: Request) => {
       ? (finalCandidates.length ? "Estos son los programas para lo que elegiste." : "Ahora mismo no encuentro programas para eso. Puedes hablar con un Navigator.")
       : (finalCandidates.length ? "Here are the programs for what you chose." : "I can't find programs for that right now. You can talk to a Navigator.");
     const text = L.sanitizeReply(said || fallback, finalCandidates);
-    return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: finalCandidates.length === 0, matches: finalCandidates.length });
+    // Program details for the cards under the reply. Only verified fields are sent.
+    const programs = finalCandidates.map((c) => ({
+      name: c.name, organization: c.organization, need: c.need, cost: c.cost, hours: c.hours,
+      phone: c.phone, website: c.website, source_url: c.source_url, description: c.description
+    }));
+    return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: finalCandidates.length === 0, matches: finalCandidates.length, programs });
   } catch (err) {
     // Log the error type only, never message text.
     const detail = err instanceof Anthropic.APIError ? `API ${err.status}` : "unknown";
