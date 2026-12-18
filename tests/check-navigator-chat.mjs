@@ -46,6 +46,13 @@ check('merge keeps known needs once', sel.needs.join(',') === 'Food', sel.needs.
 sel = L.mergeSelection(sel, { needs: ['Housing'], age_group: 'nope', zip: 'abc' });
 check('merge adds need, rejects bad age and zip', sel.needs.join(',') === 'Food,Housing' && sel.age_group === '18to24' && sel.zip === '91331');
 
+// Tool-call text printed by the model is removed before the visitor sees it.
+const leaked = L.sanitizeReply('<invoke_tool>{"name": "update_selection", "arguments": {"needs": ["Food"]}}</invoke_tool> Here is help. More text after it.', cands);
+const openOnly = L.sanitizeReply('<invoke_tool>{"name": "update_selection"}\nHere is the rest of the answer.', cands);
+check('unclosed tool tag keeps the rest of the reply', openOnly.includes('Here is the rest of the answer.'), openOnly);
+check('printed tool call is removed', !leaked.includes('invoke') && !leaked.includes('update_selection') && leaked.includes('Here is help'), leaked);
+check('prompt forbids stating unlisted facts', L.systemPrompt('en').includes('State only facts'));
+
 // Request validation.
 check('valid request passes', L.validateRequest({ messages: [{ role: 'user', content: 'hi' }] }) === null);
 check('too many messages rejected', L.validateRequest({ messages: Array(9).fill({ role: 'user', content: 'x' }) }) !== null);

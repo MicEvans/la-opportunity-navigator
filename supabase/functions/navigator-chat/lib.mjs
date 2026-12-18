@@ -120,6 +120,8 @@ export function systemPrompt(lang) {
     'Rules:',
     '- Recommend ONLY programs listed in the CANDIDATES data. Never invent a program, phone number, address, or link.',
     '- Use the phone numbers and links exactly as they appear in CANDIDATES, or leave them out.',
+    '- State only facts that appear in CANDIDATES (name, organization, need, cost, hours, phone, website, description). Do not describe benefits, amounts, or eligibility that are not listed.',
+    '- Never print tool calls or markup. Write plain text only.',
     '- Ask at most one short follow-up question, and only when the need is unclear.',
     '- Never give medical, legal, or immigration advice. Suggest a Navigator when unsure.',
     '- Do not ask for names, dates of birth, addresses, or other personal details. Remind people not to share them.',
@@ -146,6 +148,12 @@ export function sanitizeReply(reply, candidates) {
   const phones = candidates.map((c) => String(c.phone || '').replace(/\D/g, '')).filter(Boolean);
   const urls = candidates.flatMap((c) => [c.website, c.source_url]).filter(Boolean).map((u) => u.toLowerCase());
   let text = String(reply || '');
+  // Remove tool-call text the model may print instead of answering.
+  text = text.replace(/<invoke[\s\S]*?<\/invoke[^>]*>/gi, '');
+  text = text.replace(/<\/?invoke[^>]*>/gi, '');
+  text = text.replace(/<\/?[a-z_]*tool[a-z_]*[^>]*>/gi, '');
+  text = text.replace(/[^\n]*"update_selection"[^\n]*/gi, '');
+  text = text.replace(/\n{3,}/g, '\n\n').trim();
   text = text.replace(/https?:\/\/[^\s)]+/gi, (u) => {
     const clean = u.replace(/[.,;:]+$/, '').toLowerCase();
     return urls.indexOf(clean) !== -1 ? u : '[link removed]';
@@ -154,7 +162,7 @@ export function sanitizeReply(reply, candidates) {
     const digits = num.replace(/\D/g, '');
     return phones.indexOf(digits) !== -1 ? num : '[call the program for the number]';
   });
-  return text.slice(0, 800);
+  return text.slice(0, 1500);
 }
 
 export function mergeSelection(current, update) {

@@ -117,9 +117,10 @@ Deno.serve(async (req: Request) => {
 
   try {
     const client = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") ?? "" });
+    // Call 1: record the needs the visitor mentioned (tool only, no visible text).
     const msg = await client.messages.create({
       model: MODEL,
-      max_tokens: 500,
+      max_tokens: 300,
       output_config: { effort: "low" },
       system: `${L.systemPrompt(lang)}\n\n${L.candidateBlock(candidates)}`,
       tools: [{
@@ -143,8 +144,9 @@ Deno.serve(async (req: Request) => {
 
     await rpc("chat_record_usage", { p_input: msg.usage.input_tokens, p_output: msg.usage.output_tokens }).catch(() => null);
 
-    if (msg.stop_reason === "refusal" || msg.stop_reason === "max_tokens") {
-      return json(guidedReply(lang, selection, { reason: msg.stop_reason }));
+    // Call 1 only records needs, so a long text reply here is fine; only a refusal stops the chat.
+    if (msg.stop_reason === "refusal") {
+      return json(guidedReply(lang, selection, { reason: "refusal" }));
     }
 
     let updated = selection;
@@ -153,9 +155,26 @@ Deno.serve(async (req: Request) => {
         updated = L.mergeSelection(updated, block.input as Record<string, unknown>);
       }
     }
-    const said = msg.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n").trim();
-    const text = L.sanitizeReply(said || (lang === "es" ? "Estos son los programas para lo que elegiste." : "Here are the programs for what you chose."), candidates);
-    return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: false, matches: candidates.length });
+
+    // Matches for the updated selection, chosen by code.
+    const finalCandidates = L.candidatesFor(await loadRows(), updated);
+
+    // Call 2: write the explanation. No tools, so the model must answer in text.
+    const explain = await client.messages.create({
+      model: MODEL,
+      max_tokens: 400,
+      output_config: { effort: "low" },
+      system: `${L.systemPrompt(lang)}\n\nThe visitor's current needs: ${updated.needs.join(", ") || "none yet"}.\n\n${L.candidateBlock(finalCandidates)}`,
+      messages: body.messages.slice(-8).map((m: { role: "user" | "assistant"; content: string }) => ({ role: m.role, content: m.content }))
+    });
+    await rpc("chat_record_usage", { p_input: explain.usage.input_tokens, p_output: explain.usage.output_tokens }).catch(() => null);
+
+    const said = explain.content.filter((b) => b.type === "text").map((b) => (b as { text: string }).text).join("\n").trim();
+    const fallback = lang === "es"
+      ? (finalCandidates.length ? "Estos son los programas para lo que elegiste." : "Ahora mismo no encuentro programas para eso. Puedes hablar con un Navigator.")
+      : (finalCandidates.length ? "Here are the programs for what you chose." : "I can't find programs for that right now. You can talk to a Navigator.");
+    const text = L.sanitizeReply(said || fallback, finalCandidates);
+    return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: finalCandidates.length === 0, matches: finalCandidates.length });
   } catch (err) {
     // Log the error type only, never message text.
     const detail = err instanceof Anthropic.APIError ? `API ${err.status}` : "unknown";
