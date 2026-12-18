@@ -57,6 +57,10 @@
     const catalogModule = await import('https://cdn.jsdelivr.net/npm/@a2ui/web_core@0.17.0/catalogs/basic/v1/+esm');
     const basicCatalog = catalogModule.basicCatalog;
 
+    // The surface must name the catalog by its own ID, not by a short name.
+    messages[0].createSurface.catalogId = basicCatalog.id;
+    messagesEl.textContent = JSON.stringify(messages, null, 2);
+
     const processor = new MessageProcessor([basicCatalog]);
     processor.onSurfaceCreated((surface) => {
       if (surface.id !== SURFACE) return;
