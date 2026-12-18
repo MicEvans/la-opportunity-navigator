@@ -130,8 +130,8 @@ Deno.serve(async (req: Request) => {
           type: "object",
           properties: {
             needs: { type: "array", items: { type: "string", enum: L.NEEDS } },
-            age_group: { type: ["string", "null"], enum: [...L.AGE_GROUPS, null] },
-            zip: { type: ["string", "null"] }
+            age_group: { type: "string", enum: [...L.AGE_GROUPS, ""] },
+            zip: { type: "string" }
           },
           required: ["needs", "age_group", "zip"],
           additionalProperties: false
@@ -158,7 +158,8 @@ Deno.serve(async (req: Request) => {
     return json({ aiAvailable: true, text, reply: text, selection: updated, crisis: false, offerNavigator: false, matches: candidates.length });
   } catch (err) {
     // Log the error type only, never message text.
-    console.error("chat model call failed:", err instanceof Anthropic.APIError ? `API ${err.status}` : "unknown");
-    return json(guidedReply(lang, selection, { reason: "model_unavailable" }));
+    const detail = err instanceof Anthropic.APIError ? `API ${err.status}` : "unknown";
+    console.error("chat model call failed:", detail);
+    return json(guidedReply(lang, selection, { reason: "model_unavailable", detail }));
   }
 });
