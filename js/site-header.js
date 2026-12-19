@@ -10,6 +10,7 @@
   var PUBLIC_LINKS = [
     ['Find help', 'index.html'],
     ['Events', 'events.html'],
+    ['About', 'about.html'],
     ['Text us', 'index.html#text']
   ];
 
