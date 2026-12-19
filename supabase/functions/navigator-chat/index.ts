@@ -5,7 +5,11 @@
 import Anthropic from "npm:@anthropic-ai/sdk@1.17.0";
 import * as L from "./lib.mjs";
 
-const ALLOWED_ORIGIN = Deno.env.get("ALLOWED_ORIGIN") ?? "https://micevans.github.io";
+import { AsyncLocalStorage } from "node:async_hooks";
+// Comma-separated list of website addresses allowed to use the chat.
+const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGIN") ?? "https://micevans.github.io").split(",").map((s) => s.trim()).filter(Boolean);
+// The request origin for the current request, so each response names the right site.
+const requestOrigin = new AsyncLocalStorage();
 const CHAT_ENABLED = (Deno.env.get("CHAT_ENABLED") ?? "true") === "true";
 const DAILY_CAP = parseInt(Deno.env.get("DAILY_CAP") ?? "1500", 10);
 const SHEET_CSV_URL = Deno.env.get("SHEET_CSV_URL") ?? "";
@@ -20,7 +24,7 @@ let sheetCache: { at: number; rows: Record<string, string>[] } | null = null;
 
 function corsHeaders(): Record<string, string> {
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
+    "Access-Control-Allow-Origin": (requestOrigin.getStore() && ALLOWED_ORIGINS.includes(requestOrigin.getStore() as string) ? requestOrigin.getStore() as string : ALLOWED_ORIGINS[0]),
     "Access-Control-Allow-Headers": "content-type, apikey, authorization",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin"
@@ -68,9 +72,9 @@ function guidedReply(lang: string, selection: unknown, extra: Record<string, unk
   return { aiAvailable: false, text, selection, crisis: false, offerNavigator: true, ...extra };
 }
 
-Deno.serve(async (req: Request) => {
+async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders() });
-  if (req.headers.get("origin") !== ALLOWED_ORIGIN) return json({ error: "This service is not available from this site." }, 403);
+  if (!ALLOWED_ORIGINS.includes(req.headers.get("origin") ?? "")) return json({ error: "This service is not available from this site." }, 403);
   if (req.method !== "POST") return json({ error: "Use POST." }, 405);
 
   let body: any;
@@ -186,4 +190,6 @@ Deno.serve(async (req: Request) => {
     console.error("chat model call failed:", detail);
     return json(guidedReply(lang, selection, { reason: "model_unavailable", detail }));
   }
-});
+}
+
+Deno.serve((req: Request) => requestOrigin.run(req.headers.get("origin"), () => handle(req)));
