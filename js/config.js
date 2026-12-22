@@ -22,7 +22,7 @@ window.NAV_CONFIG = {
   // AI chat on the front page (Supabase Edge Function). Leave empty to run without the AI.
   chatUrl: "https://jxyurilswxuyddcamemz.supabase.co/functions/v1/navigator-chat",
   // Public address of the site. Password reset emails return here.
-  siteUrl: "https://micevans.github.io/la-opportunity-navigator/",
+  siteUrl: "https://dreamfreenow.com/",
 
   // Crisis numbers. The crisis strips in the HTML pages use the same numbers.
   crisis: { suicide: "988", emergency: "911", resources: "211" }
