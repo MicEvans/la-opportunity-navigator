@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer success – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Test data only. Onboarding checks only. Client records are turned on by the platform owner after the agreement is signed.</div>
+
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Customer success</span>
+      <h1>Partner onboarding</h1>
+      <p class="lead">Track each organization's onboarding. This page shows names, counts, and checklist steps only. It never shows client records.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="denied" hidden>
+    <div class="wrap"><div class="notice">This page is for the customer success team and the platform owner.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+      <div data-orgs style="display:grid;gap:14px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/customer-success.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
+</body>
+</html>

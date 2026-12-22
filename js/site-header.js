@@ -67,6 +67,8 @@
       if (profile.role === 'partner_staff' || profile.role === 'org_admin') items.push(['My events', 'events-manage.html']);
       if (profile.role === 'partner_staff' || profile.role === 'org_admin') items.push(['Incoming referrals', 'referrals-incoming.html']);
       if (profile.role === 'navigator' || profile.role === 'admin') items.push(['Navigator queue', 'navigator-queue.html']);
+      if (profile.role === 'customer_success' || profile.role === 'admin') items.push(['Partner onboarding', 'customer-success.html']);
+      items.push(['Staff help', 'staff-help.html']);
       if (profile.role === 'admin') items.push(['Review events', 'review-events.html']);
       var menu = h('div', { class: 'account-menu', id: 'account-menu', hidden: true, role: 'menu' },
         items.map(function (i) { return h('a', { href: i[1], role: 'menuitem', text: i[0] }); }).concat([
