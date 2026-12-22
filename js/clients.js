@@ -5,7 +5,7 @@
   var A = window.NavAccount;
   var R = window.NavRecords;
   var NL = window.NavListings;
-  var state = { role: null, gate: false, clients: [], current: null, programs: [] };
+  var state = { role: null, gate: false, clients: [], current: null, programs: [], partners: [] };
 
   function $(s) { return document.querySelector(s); }
   function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -85,14 +85,20 @@
     return sel;
   }
 
-  function renderReferrals(list) {
+  function renderReferrals(list, receipts) {
     var rows = $('[data-referral-rows]');
     rows.innerHTML = '';
     if (!list.length) {
-      rows.appendChild(h('tr', null, [h('td', { colspan: '5', class: 'muted', text: 'No referrals yet.' })]));
+      rows.appendChild(h('tr', null, [h('td', { colspan: '6', class: 'muted', text: 'No referrals yet.' })]));
       return;
     }
+    var byId = {};
+    (receipts || []).forEach(function (x) { byId[x.referral_id] = x; });
     list.forEach(function (r) {
+      var rec = byId[r.id];
+      var partnerText = rec
+        ? (rec.to_org_name + ': ' + R.receiptLabel(rec.status) + (rec.partner_note ? ' (' + rec.partner_note + ')' : ''))
+        : '—';
       var sel = statusOptions(r.status);
       var outcome = h('input', { class: 'field', type: 'text', maxlength: '200', value: r.outcome || '', 'aria-label': 'Outcome', style: 'min-width:160px' });
       var save = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Save' });
@@ -108,6 +114,7 @@
         h('td', { text: r.referred_on }),
         h('td', null, [sel]),
         h('td', null, [outcome]),
+        h('td', { text: partnerText }),
         h('td', null, [save])
       ]));
     });
@@ -115,7 +122,18 @@
 
   function loadReferrals() {
     if (!state.current) return Promise.resolve();
-    return R.listReferrals(state.current.id).then(renderReferrals);
+    return Promise.all([R.listReferrals(state.current.id), R.listReceipts()]).then(function (r) {
+      renderReferrals(r[0], r[1]);
+    });
+  }
+
+  function fillPartners() {
+    var picker = $('[data-partner-picker]');
+    picker.innerHTML = '';
+    picker.appendChild(h('option', { value: '', text: 'No partner (program only)' }));
+    state.partners.forEach(function (p) {
+      picker.appendChild(h('option', { value: p.id, text: p.name }));
+    });
   }
 
   function openClient(c) {
@@ -174,7 +192,12 @@
       var id = $('#r-program').value;
       if (!id || !state.current) { say('Choose a program.', true); return; }
       var prog = state.programs.filter(function (p) { return p.id === id; })[0];
-      R.addReferral(state.current.id, { program_id: id, program_name: prog.name, note: $('#r-note').value.trim() })
+      R.addReferral(state.current.id, {
+        program_id: id,
+        program_name: prog.name,
+        note: $('#r-note').value.trim(),
+        to_org_id: $('#r-partner').value || null
+      })
         .then(function () {
           e.target.reset();
           say('Referral added.', false);
@@ -224,15 +247,17 @@
     if (!A || !A.configured() || !A.client()) { show('signedout'); return; }
     A.session().then(function (s) {
       if (!s) { show('signedout'); return; }
-      return Promise.all([R.me(), R.org(), NL.loadListings()]).then(function (r) {
+      return Promise.all([R.me(), R.org(), NL.loadListings(), R.listPartnerOrgs()]).then(function (r) {
         var profile = r[0], org = r[1], listing = r[2];
         state.role = profile.role;
         state.gate = !!org.client_data_enabled;
         state.programs = listing.items;
+        state.partners = r[3] || [];
         $('[data-org-line]').textContent = org.name + (state.gate ? '' : ' · records not yet enabled');
         $('[data-gate]').hidden = state.gate;
         $('[data-add-btn]').disabled = !state.gate;
         fillPrograms();
+        fillPartners();
         show('app');
         wireForms();
         return loadClients();

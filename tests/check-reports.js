@@ -25,6 +25,13 @@ check('quote is doubled', R.csvCell('say "hi"') === '"say ""hi"""');
 check('formula is neutralized', R.csvCell('=HYPERLINK("x")').indexOf("'=") !== -1);
 check('plus sign neutralized', R.csvCell('+1 555').charAt(0) === "'");
 check('null becomes empty', R.csvCell(null) === '');
+
+// Referral loop: partner response labels
+check('received label', R.receiptLabel('received') === 'Received');
+check('unreachable label', R.receiptLabel('unreachable') === 'Could not reach');
+check('sent label', R.receiptLabel('sent') === 'Sent, not yet confirmed');
+check('unknown status shows as-is', R.receiptLabel('odd') === 'odd');
+check('every partner choice has a label', ['received', 'contacted', 'connected', 'unreachable'].every(function (s) { return !!R.RECEIPT_LABELS[s]; }));
 const csv = R.toCsv([{ a: 'x', b: 'y,z' }], [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }]);
 check('csv header and row', csv === 'A,B\r\nx,"y,z"', JSON.stringify(csv));
 

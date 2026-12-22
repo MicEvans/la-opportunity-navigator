@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incoming referrals – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Test data only. Partners confirm receipt of referrals sent to their organization.</div>
+
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Partner organizations</span>
+      <h1>Incoming referrals</h1>
+      <p class="lead">Confirm what happened to each referral sent to your organization. You see the program and date only. Don't add the young person's name or personal details to notes.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="notpartner" hidden>
+    <div class="wrap"><div class="notice">Your organization is not a verified partner yet. Ask your Dreamfree Navigator contact to verify it.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+      <div data-incoming-list style="display:grid;gap:14px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
+<script src="js/incoming.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
+</body>
+</html>

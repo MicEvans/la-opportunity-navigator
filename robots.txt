@@ -6,6 +6,7 @@ Disallow: /reports.html
 Disallow: /profile.html
 Disallow: /workspace.html
 Disallow: /events-manage.html
+Disallow: /referrals-incoming.html
 Disallow: /review-events.html
 Disallow: /my-resources.html
 Disallow: /a2ui-test.html

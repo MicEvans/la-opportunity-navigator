@@ -126,7 +126,8 @@
           program_id: referral.program_id,
           program_name: referral.program_name,
           status: 'referred',
-          note: referral.note || null
+          note: referral.note || null,
+          to_org_id: referral.to_org_id || null
         }).then(ok);
       });
     });
@@ -138,6 +139,40 @@
       outcome: fields.outcome || null,
       note: fields.note || null
     }).eq('id', id).then(ok);
+  }
+
+  /* Verified partner organizations a sender can choose (names only). */
+  function listPartnerOrgs() {
+    return client().rpc('list_partner_orgs').then(ok);
+  }
+
+  /* Sender side: the partner response for each referral this organization sent to a partner. */
+  function listReceipts() {
+    return client().from('referral_receipts')
+      .select('referral_id, to_org_name, status, partner_note, confirmed_at').then(ok);
+  }
+
+  /* Partner side: referrals sent to my organization. Program and dates only, never client details. */
+  function listIncoming() {
+    return client().from('referral_receipts')
+      .select('referral_id, from_org_name, program_name, referred_on, status, partner_note, confirmed_at')
+      .order('referred_on', { ascending: false }).then(ok);
+  }
+
+  function confirmReferral(referralId, status, note) {
+    return client().rpc('confirm_referral', { p_referral: referralId, p_status: status, p_note: note || null }).then(ok);
+  }
+
+  var RECEIPT_LABELS = {
+    sent: 'Sent, not yet confirmed',
+    received: 'Received',
+    contacted: 'Contacted the young person',
+    connected: 'Connected to services',
+    unreachable: 'Could not reach'
+  };
+
+  function receiptLabel(status) {
+    return RECEIPT_LABELS[status] || status;
   }
 
   function logView(clientId) {
@@ -171,6 +206,12 @@
     listReferrals: listReferrals,
     addReferral: addReferral,
     updateReferral: updateReferral,
+    listPartnerOrgs: listPartnerOrgs,
+    listReceipts: listReceipts,
+    listIncoming: listIncoming,
+    confirmReferral: confirmReferral,
+    receiptLabel: receiptLabel,
+    RECEIPT_LABELS: RECEIPT_LABELS,
     logView: logView,
     logExport: logExport,
     deleteClient: deleteClient,

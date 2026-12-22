@@ -96,7 +96,7 @@
         <h3>Referrals</h3>
         <div class="table-wrap">
           <table class="table">
-            <thead><tr><th>Program</th><th>Date</th><th>Status</th><th>Outcome</th><th></th></tr></thead>
+            <thead><tr><th>Program</th><th>Date</th><th>Status</th><th>Outcome</th><th>Partner response</th><th></th></tr></thead>
             <tbody data-referral-rows></tbody>
           </table>
         </div>
@@ -105,6 +105,8 @@
           <h3>Add a referral</h3>
           <label for="r-program">Program</label>
           <select id="r-program" class="field" required data-program-picker></select>
+          <label for="r-partner">Send to a partner organization (optional). The partner sees the program and date only, never the young person's name.</label>
+          <select id="r-partner" class="field" data-partner-picker></select>
           <label for="r-note">Note (program details only, 500 characters)</label>
           <textarea id="r-note" class="field" rows="3" maxlength="500" style="padding:10px 14px;min-height:88px" placeholder="For example: first visit Tuesday. Do not add personal details."></textarea>
           <button class="btn btn-primary" type="submit" style="justify-self:start">Add referral</button>
