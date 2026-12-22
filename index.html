@@ -207,17 +207,17 @@
           <p class="status" style="margin:10px 0 0"><span class="dot" aria-hidden="true"></span> Navigators available Mon–Fri, 9am–5pm</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <a class="btn btn-primary" href="#ask-navigator">Ask for a Navigator</a>
+          <button class="btn btn-primary" type="button" data-open-navigator aria-controls="ask-navigator" aria-expanded="false">Ask for a Navigator</button>
           <small class="muted">After hours? We'll text you the next morning.</small>
+          <small class="muted">In an emergency, call 911. If you are thinking about hurting yourself, call or text 988.</small>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ASK FOR A NAVIGATOR: youth request form (privacy notice in the form) -->
-  <section id="ask-navigator" aria-label="Ask for a Navigator">
+  <section id="ask-navigator" aria-label="Ask for a Navigator" hidden>
     <div class="wrap">
-      <p class="muted" style="max-width:620px">A Navigator will contact you to help find services. This form is not for emergencies. If you are in danger or thinking about hurting yourself, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
 
       <form class="card" data-navigator-form novalidate style="display:grid;gap:14px;max-width:620px">
         <label for="nr-first">First name</label>
@@ -259,7 +259,7 @@
           <span>I have read the privacy notice. I agree that a Dreamfree Navigator may contact me.</span>
         </label>
 
-        <button class="btn btn-primary" type="submit" style="justify-self:start">Ask for a Navigator</button>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Send request</button>
         <p class="notice" data-navigator-msg role="status" hidden></p>
       </form>
     </div>

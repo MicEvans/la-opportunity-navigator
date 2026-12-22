@@ -29,6 +29,19 @@
     var form = $('[data-navigator-form]');
     if (!form) return;
 
+    // The Ask for a Navigator button opens the form in place.
+    var open = $('[data-open-navigator]');
+    var section = $('#ask-navigator');
+    if (open && section) {
+      open.addEventListener('click', function () {
+        section.hidden = false;
+        open.setAttribute('aria-expanded', 'true');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var first = $('#nr-first');
+        if (first) first.focus();
+      });
+    }
+
     // Under 18: tell the young person up front what we keep.
     document.querySelectorAll('input[name="nr-age"]').forEach(function (r) {
       r.addEventListener('change', function () {
