@@ -70,6 +70,7 @@
       if (profile.role === 'customer_success' || profile.role === 'admin') items.push(['Partner onboarding', 'customer-success.html']);
       items.push(['Staff help', 'staff-help.html']);
       if (profile.role === 'admin') items.push(['Review events', 'review-events.html']);
+      if (profile.role === 'admin') items.push(['People and partners', 'admin-users.html']);
       var menu = h('div', { class: 'account-menu', id: 'account-menu', hidden: true, role: 'menu' },
         items.map(function (i) { return h('a', { href: i[1], role: 'menuitem', text: i[0] }); }).concat([
           h('button', { type: 'button', role: 'menuitem', class: 'signout-btn', 'data-signout': '', text: 'Sign out' })

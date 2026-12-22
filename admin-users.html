@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: people and partners – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Changes here take effect immediately and are recorded in the audit log.</div>
+
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Platform owner</span>
+      <h1>People and partners</h1>
+      <p class="lead">Set each person's role and organization, verify partner organizations, and turn navigator requests on or off. Changes are recorded in the audit log.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="denied" hidden>
+    <div class="wrap"><div class="notice">This page is for the platform owner.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap" style="display:grid;gap:24px">
+      <div class="notice" data-msg-box role="status" hidden></div>
+
+      <div class="card">
+        <h2>Partner organizations</h2>
+        <p class="muted">Only verified partners can post events, receive referrals, and hold partner staff accounts.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Organization</th><th>Type</th><th>Status</th><th></th></tr></thead>
+            <tbody data-org-rows></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>People</h2>
+        <p class="muted">Names come from each person's profile. Choose a role and organization, then save.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Name</th><th>Role</th><th>Organization</th><th>Navigator requests</th><th></th></tr></thead>
+            <tbody data-people-rows></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/admin-users.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
+</body>
+</html>

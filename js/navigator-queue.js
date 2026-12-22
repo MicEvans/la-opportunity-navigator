@@ -119,6 +119,29 @@
     });
   }
 
+  /* Navigator's own switch: when paused, round-robin skips this navigator. */
+  function loadAvailability(userId) {
+    return A.client().from('profiles').select('accepting_requests').eq('id', userId).single().then(function (res) {
+      if (res.error) throw res.error;
+      var accepting = !!res.data.accepting_requests;
+      var card = $('[data-availability]');
+      var btn = $('[data-availability-btn]');
+      card.hidden = false;
+      $('[data-availability-text]').textContent = accepting
+        ? 'You are accepting new requests. New youth requests come to you in turn.'
+        : 'New requests are paused. You will not be given new requests until you resume.';
+      btn.textContent = accepting ? 'Pause new requests' : 'Resume new requests';
+      btn.onclick = function () {
+        btn.disabled = true;
+        A.client().rpc('set_my_availability', { p_accepting: !accepting }).then(function (r) {
+          if (r.error) throw r.error;
+          say(accepting ? 'New requests paused.' : 'You are accepting new requests.', false);
+          return loadAvailability(userId);
+        }).catch(function (err) { say(friendly(err), true); }).then(function () { btn.disabled = false; });
+      };
+    });
+  }
+
   function init() {
     if (!A || !A.configured() || !A.client()) { show('signedout'); return; }
     A.session().then(function (s) {
@@ -130,6 +153,7 @@
         state.isAdmin = role === 'admin';
         show('app');
         var tasks = [load()];
+        if (role === 'navigator') tasks.push(loadAvailability(s.user.id));
         if (state.isAdmin) {
           tasks.push(A.client().rpc('list_navigators').then(function (n) {
             if (n.error) throw n.error;
