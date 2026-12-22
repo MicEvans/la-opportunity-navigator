@@ -103,15 +103,9 @@
     });
 
     var skip = h('a', { class: 'skip-link', href: '#main', text: 'Skip to content' });
-    var noscript = h('noscript', null, [
-      h('a', { href: 'index.html', text: 'Find help' }), ' ',
-      h('a', { href: 'events.html', text: 'Events' }), ' ',
-      h('a', { href: 'account.html', text: 'Sign in' })
-    ]);
-
     return h('header', { class: 'nav' }, [
       skip,
-      h('div', { class: 'wrap' }, [brand, publicNav(), right, menuBtn, noscript])
+      h('div', { class: 'wrap' }, [brand, publicNav(), right, menuBtn])
     ]);
   }
 
