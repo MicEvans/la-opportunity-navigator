@@ -38,6 +38,11 @@
         if (g && p.first_name) g.textContent = 'Welcome back, ' + p.first_name;
         var sub = document.querySelector('[data-subline]');
         if (sub && p.title) sub.textContent = p.title + ': pick up where you left off.';
+        // Accounts waiting for approval get no access yet, so hide the tiles and say why.
+        var waiting = p.role === 'pending';
+        var pendingNote = document.querySelector('[data-pending]');
+        if (pendingNote) pendingNote.hidden = !waiting;
+        document.querySelectorAll('.home-grid, .home-stats').forEach(function (el) { el.hidden = waiting; });
         // Partner and owner tiles appear only for the matching role.
         document.querySelectorAll('[data-role-show]').forEach(function (el) {
           var roles = el.getAttribute('data-role-show').split(',');
@@ -112,6 +117,32 @@
       var pass = form.querySelector('#si-pass').value;
       return A.signIn(email, pass).then(function () {
         show('home');
+      });
+    });
+
+    // Partner staff request access. Their profile starts as pending until a Dreamfree admin approves it.
+    wire('signup', function (form) {
+      var first = form.querySelector('#su-first').value.trim();
+      var last = form.querySelector('#su-last').value.trim();
+      var org = form.querySelector('#su-org').value.trim();
+      var email = form.querySelector('#su-email').value.trim();
+      var pass = form.querySelector('#su-pass').value;
+      if (!first || !last || !org || !email) { say(form, 'Enter your name, organization, and work email.', true); return Promise.resolve(); }
+      if (pass.length < 8 || !/[a-z]/.test(pass) || !/[A-Z]/.test(pass) || !/[0-9]/.test(pass) || !/[^A-Za-z0-9]/.test(pass)) {
+        say(form, 'Choose a password with at least 8 characters, a lowercase letter, an uppercase letter, a number, and a symbol.', true);
+        return Promise.resolve();
+      }
+      return c.auth.signUp({
+        email: email,
+        password: pass,
+        options: {
+          emailRedirectTo: new URL('account.html', location.href).href,
+          data: { first_name: first, last_name: last, requested_org_name: org }
+        }
+      }).then(function (res) {
+        if (res.error) throw res.error;
+        form.reset();
+        say(form, 'Thank you. Check your email and confirm your address. A Dreamfree admin will then approve your access.', false);
       });
     });
 

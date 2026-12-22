@@ -57,6 +57,23 @@
         <button class="btn btn-ghost" type="submit" style="width:100%">Send reset link</button>
         <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
       </form>
+      <form class="card" data-form="signup" novalidate>
+        <h2 style="font-size:26px">Request partner access</h2>
+        <p class="muted">For staff at a partner organization. After you confirm your email, a Dreamfree admin approves your access. Until then, you have no access to client information.</p>
+        <label for="su-first">First name</label>
+        <input id="su-first" class="field" type="text" maxlength="60" autocomplete="given-name" required style="margin:8px 0 12px">
+        <label for="su-last">Last name</label>
+        <input id="su-last" class="field" type="text" maxlength="60" autocomplete="family-name" required style="margin:8px 0 12px">
+        <label for="su-org">Partner organization</label>
+        <input id="su-org" class="field" type="text" maxlength="120" required style="margin:8px 0 12px">
+        <label for="su-email">Work email</label>
+        <input id="su-email" class="field" type="email" autocomplete="email" required style="margin:8px 0 12px">
+        <label for="su-pass">Choose a password</label>
+        <input id="su-pass" class="field" type="password" autocomplete="new-password" minlength="8" required style="margin:8px 0 12px">
+        <p class="muted" style="font-size:14px;margin:0 0 12px">At least 8 characters, with a lowercase letter, an uppercase letter, a number, and a symbol.</p>
+        <button class="btn btn-primary" type="submit" style="width:100%">Request access</button>
+        <p class="notice" data-msg role="status" hidden style="margin-top:14px"></p>
+      </form>
     </div>
   </section>
 
@@ -88,6 +105,7 @@
         <span class="eyebrow home-rise" style="--d:0">Signed in</span>
         <h1 class="home-rise" style="--d:1" data-greeting>Welcome back</h1>
         <p class="lead home-rise" style="--d:2" data-subline>Pick up where you left off.</p>
+          <div class="notice" data-pending hidden style="margin-top:16px">Your access is waiting for approval. A Dreamfree admin will confirm your partner organization. Once approved, you will see your tools here.</div>
         <div class="home-stats home-rise" style="--d:3">
           <div class="stat"><b data-stat-clients>–</b><span>clients</span></div>
           <div class="stat"><b data-stat-saved>–</b><span>saved programs</span></div>

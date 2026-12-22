@@ -12,9 +12,11 @@
     ['partner_staff', 'Partner staff'],
     ['navigator', 'Navigator'],
     ['customer_success', 'Customer success'],
+    ['dreamfree_admin', 'Dreamfree admin'],
+    ['pending', 'Pending approval'],
     ['admin', 'Platform owner']
   ];
-  var state = { orgs: [], me: null };
+  var state = { orgs: [], isOwner: false };
 
   function $(s) { return document.querySelector(s); }
   function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -34,6 +36,7 @@
   function friendly(err) {
     var m = (err && err.message) || '';
     if (/Only the platform owner/i.test(m)) return 'Only the platform owner can make this change.';
+    if (/Only Dreamfree staff|Only the platform owner can change this person/i.test(m)) return 'Dreamfree admins can only approve people as partner staff. Ask the platform owner for other changes.';
     if (/cannot remove your own/i.test(m)) return 'You cannot remove your own owner role here.';
     if (/Partner staff need a verified/i.test(m)) return 'Partner staff must belong to a verified partner organization. Verify the organization first.';
     if (/Unknown role|Person not found|Organization not found|Navigator not found/i.test(m)) return m;
@@ -89,19 +92,24 @@
     var rows = $('[data-people-rows]');
     rows.innerHTML = '';
     if (!people.length) {
-      rows.appendChild(h('tr', null, [h('td', { colspan: '5', class: 'muted', text: 'No people yet.' })]));
+      rows.appendChild(h('tr', null, [h('td', { colspan: '5', class: 'muted', text: 'Nobody waiting for approval, and no partner staff yet.' })]));
       return;
     }
     people.forEach(function (p) {
       var roleSel = h('select', { class: 'field', 'aria-label': 'Role' });
       ROLES.forEach(function (r) {
+        // Dreamfree admins can only approve people as partner staff. The owner sets any role.
+        if (!state.isOwner && r[0] !== 'partner_staff' && r[0] !== p.role) return;
         var o = h('option', { value: r[0], text: r[1] });
         if (r[0] === p.role) o.selected = true;
         roleSel.appendChild(o);
       });
+      if (!state.isOwner && p.role === 'pending') roleSel.value = 'pending';
+
       var orgSel = h('select', { class: 'field', 'aria-label': 'Organization' });
       orgSel.appendChild(h('option', { value: '', text: 'No organization' }));
       state.orgs.forEach(function (o) {
+        if (!state.isOwner && !o.is_partner) return; // Dreamfree admins assign only verified partners
         var opt = h('option', { value: o.id, text: o.name + (o.is_partner ? ' (partner)' : '') });
         if (o.id === p.org_id) opt.selected = true;
         orgSel.appendChild(opt);
@@ -109,7 +117,7 @@
 
       var avail = '—';
       var availBtn = null;
-      if (p.role === 'navigator') {
+      if (p.role === 'navigator' && state.isOwner) {
         avail = p.accepting_requests ? 'Accepting' : 'Paused';
         availBtn = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: p.accepting_requests ? 'Pause requests' : 'Resume requests' });
         availBtn.addEventListener('click', function () {
@@ -131,8 +139,11 @@
       });
 
       var name = ((p.first_name || '') + ' ' + (p.last_name || '')).trim() || '(no name yet)';
+      var detail = [];
+      if (p.title) detail.push(p.title);
+      if (p.requested_org_name) detail.push('Asked for: ' + p.requested_org_name);
       rows.appendChild(h('tr', null, [
-        h('td', null, [h('strong', { text: name }), p.title ? h('div', { class: 'muted', text: p.title }) : null]),
+        h('td', null, [h('strong', { text: name })].concat(detail.map(function (d) { return h('div', { class: 'muted', text: d }); }))),
         h('td', null, [roleSel]),
         h('td', null, [orgSel]),
         h('td', null, [h('div', { text: avail }), availBtn]),
@@ -154,7 +165,9 @@
     A.session().then(function (s) {
       if (!s) { show('signedout'); return null; }
       return A.client().from('profiles').select('role').eq('id', s.user.id).single().then(function (p) {
-        if (p.error || !p.data || p.data.role !== 'admin') { show('denied'); return null; }
+        if (p.error || !p.data || ['admin', 'dreamfree_admin'].indexOf(p.data.role) === -1) { show('denied'); return null; }
+        state.isOwner = p.data.role === 'admin';
+        if (!state.isOwner) $all('[data-owner-only]').forEach(function (el) { el.hidden = true; });
         show('app');
         return load();
       });
