@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Navigator queue – Dreamfree Navigator</title>
+<title>My caseload – Dreamfree Navigator</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 
-<div class="demo-banner" role="status">DEMO: Test data only. Requests are shared with the navigator assigned to them.</div>
+<div class="demo-banner" role="status">DEMO: Test data only. Call the number shown, then tap the outcome.</div>
 
 <div id="site-header"></div>
 
@@ -17,8 +17,8 @@
   <section style="padding-bottom:12px">
     <div class="wrap">
       <span class="eyebrow">Navigators</span>
-      <h1>Navigator queue</h1>
-      <p class="lead">Youth who asked for a Navigator. Contact them using the method they chose. Under 18, keep notes to a minimum and do not add details we have not been cleared to hold.</p>
+      <h1>My caseload</h1>
+      <p class="lead">Call each person using the number shown, then tap what happened. You don't need to write notes.</p>
     </div>
   </section>
 
@@ -33,11 +33,14 @@
   <section data-panel="app" hidden>
     <div class="wrap">
       <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+
       <div class="card" data-availability hidden style="margin-bottom:14px">
         <h3 style="margin-top:0">Your availability</h3>
         <p class="muted" style="margin:0 0 10px" data-availability-text></p>
         <button class="btn btn-primary btn-sm" type="button" data-availability-btn>Pause new requests</button>
       </div>
+
+      <div class="row" data-tabs style="margin-bottom:14px;gap:8px"></div>
       <div data-queue style="display:grid;gap:14px"></div>
     </div>
   </section>
@@ -50,6 +53,7 @@
 <script src="js/strings.js"></script>
 <script src="js/nav-account.js"></script>
 <script src="js/records.js"></script>
+<script src="js/onboarding-lib.js"></script>
 <script src="js/navigator-queue.js"></script>
 <script src="js/site-lib.js"></script>
 <script src="js/site-header.js"></script>

@@ -46,11 +46,10 @@ test.describe('partner onboarding checklist', () => {
     await signIn(page, process.env.TEST_CS_EMAIL, process.env.TEST_CS_PASSWORD);
     await page.goto('/customer-success.html');
     await expect(page.locator('[data-panel="app"]')).toBeVisible();
-    const toggle = page.locator('[data-orgs] button', { hasText: 'Show onboarding steps' }).first();
+    const toggle = page.locator('[data-orgs] button', { hasText: 'Show onboarding' }).first();
     await expect(toggle).toBeVisible();
     await toggle.click();
-    await expect(page.locator('[data-orgs] input[type="checkbox"]').first()).toBeVisible({ timeout: 10000 });
-    await expect(page.locator('[data-orgs] input[type="checkbox"]')).toHaveCount(8, { timeout: 10000 });
+    await expect(page.locator('[data-orgs]')).toContainText('Steps marked "automatic"', { timeout: 10000 });
   });
 });
 

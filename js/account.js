@@ -120,32 +120,6 @@
       });
     });
 
-    // Partner staff request access. Their profile starts as pending until a Dreamfree admin approves it.
-    wire('signup', function (form) {
-      var first = form.querySelector('#su-first').value.trim();
-      var last = form.querySelector('#su-last').value.trim();
-      var org = form.querySelector('#su-org').value.trim();
-      var email = form.querySelector('#su-email').value.trim();
-      var pass = form.querySelector('#su-pass').value;
-      if (!first || !last || !org || !email) { say(form, 'Enter your name, organization, and work email.', true); return Promise.resolve(); }
-      if (pass.length < 8 || !/[a-z]/.test(pass) || !/[A-Z]/.test(pass) || !/[0-9]/.test(pass) || !/[^A-Za-z0-9]/.test(pass)) {
-        say(form, 'Choose a password with at least 8 characters, a lowercase letter, an uppercase letter, a number, and a symbol.', true);
-        return Promise.resolve();
-      }
-      return c.auth.signUp({
-        email: email,
-        password: pass,
-        options: {
-          emailRedirectTo: new URL('account.html', location.href).href,
-          data: { first_name: first, last_name: last, requested_org_name: org }
-        }
-      }).then(function (res) {
-        if (res.error) throw res.error;
-        form.reset();
-        say(form, 'Thank you. Check your email and confirm your address. A Dreamfree admin will then approve your access.', false);
-      });
-    });
-
     wire('reset', function (form) {
       var email = form.querySelector('#rs-email').value.trim();
       return A.sendReset(email).then(function () {

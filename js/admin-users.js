@@ -12,11 +12,10 @@
     ['partner_staff', 'Partner staff'],
     ['navigator', 'Navigator'],
     ['customer_success', 'Customer success'],
-    ['dreamfree_admin', 'Dreamfree admin'],
-    ['pending', 'Pending approval'],
+    ['pending', 'Pending setup'],
     ['admin', 'Platform owner']
   ];
-  var state = { orgs: [], isOwner: false };
+  var state = { orgs: [], isOwner: true };
 
   function $(s) { return document.querySelector(s); }
   function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -36,7 +35,6 @@
   function friendly(err) {
     var m = (err && err.message) || '';
     if (/Only the platform owner/i.test(m)) return 'Only the platform owner can make this change.';
-    if (/Only Dreamfree staff|Only the platform owner can change this person/i.test(m)) return 'Dreamfree admins can only approve people as partner staff. Ask the platform owner for other changes.';
     if (/cannot remove your own/i.test(m)) return 'You cannot remove your own owner role here.';
     if (/Partner staff need a verified/i.test(m)) return 'Partner staff must belong to a verified partner organization. Verify the organization first.';
     if (/Unknown role|Person not found|Organization not found|Navigator not found/i.test(m)) return m;
@@ -165,9 +163,7 @@
     A.session().then(function (s) {
       if (!s) { show('signedout'); return null; }
       return A.client().from('profiles').select('role').eq('id', s.user.id).single().then(function (p) {
-        if (p.error || !p.data || ['admin', 'dreamfree_admin'].indexOf(p.data.role) === -1) { show('denied'); return null; }
-        state.isOwner = p.data.role === 'admin';
-        if (!state.isOwner) $all('[data-owner-only]').forEach(function (el) { el.hidden = true; });
+        if (p.error || !p.data || p.data.role !== 'admin') { show('denied'); return null; }
         show('app');
         return load();
       });

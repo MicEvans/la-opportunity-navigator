@@ -51,6 +51,11 @@ test.describe('sign-in and help pages', () => {
     await page.goto('/staff-help.html');
     await expect(page.locator('h1')).toHaveText('Staff help');
   });
+
+  test('sign-in page has no public sign-up form (accounts are invited)', async ({ page }) => {
+    await page.goto('/account.html');
+    await expect(page.locator('[data-form="signup"]')).toHaveCount(0);
+  });
 });
 
 test.describe('staff pages need sign-in', () => {
@@ -58,6 +63,7 @@ test.describe('staff pages need sign-in', () => {
     ['navigator-queue.html', 'Sign in first'],
     ['referrals-incoming.html', 'Sign in first'],
     ['customer-success.html', 'Sign in first'],
+    ['refer-to-navigator.html', 'Sign in first'],
     ['admin-users.html', 'Sign in first']
   ];
   for (const [file, text] of pages) {

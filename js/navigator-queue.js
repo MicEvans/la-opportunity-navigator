@@ -1,12 +1,15 @@
-/* Navigator queue: youth requests assigned to this navigator. The platform owner sees all and can reassign. */
+/* My caseload: requests assigned to this navigator, in three tabs. Tap to call, then tap the outcome.
+ * Youth requests and staff requests share one queue. The platform owner sees all and can reassign. */
 (function () {
   'use strict';
 
   var A = window.NavAccount;
-  var STATUSES = ['assigned', 'contacted', 'closed'];
-  var AGE = { under_18: 'Under 18', '18_24': '18 to 24' };
+  var O = window.NavOnboarding;
+  var TABS = [['to_call', 'To call'], ['in_progress', 'In progress'], ['closed', 'Closed']];
+  var AGE = { under_18: 'Under 18', '18_24': '18 to 24', unknown: 'Age not given' };
   var TYPE = { text: 'Text message', phone: 'Phone call', email: 'Email' };
-  var state = { isAdmin: false, navigators: [] };
+  var OUTCOMES = [['reached', 'Reached'], ['voicemail', 'Left voicemail'], ['no_answer', 'No answer'], ['closed', 'Close request']];
+  var state = { isAdmin: false, navigators: [], rows: [], tab: 'to_call' };
 
   function $(s) { return document.querySelector(s); }
   function $all(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -26,6 +29,7 @@
     var m = (err && err.message) || '';
     if (/not signed in/i.test(m)) return 'Your sign-in expired. Sign in again.';
     if (/Request not found|permission|row-level/i.test(m)) return 'This request is not available to your account.';
+    if (/Outcome must be/i.test(m)) return m;
     return 'Something went wrong. Try again. If it keeps happening, contact support@dreamfreenow.com.';
   }
 
@@ -41,81 +45,121 @@
     return e;
   }
 
-  function load() {
-    return NAVQ.list().then(render);
+  function list() {
+    return A.client().from('navigator_requests')
+      .select('id, first_name, contact_type, contact, age_range, status, assigned_to, created_at, source, org_name, need, attempts, last_outcome, last_called_at')
+      .order('created_at', { ascending: true }).then(function (res) {
+        if (res.error) throw res.error;
+        return res.data || [];
+      });
   }
 
-  var NAVQ = {
-    list: function () {
-      return A.client().from('navigator_requests')
-        .select('id, first_name, contact_type, contact, age_range, status, assigned_to, created_at')
-        .order('created_at', { ascending: true }).then(function (res) {
-          if (res.error) throw res.error;
-          return res.data;
-        });
-    },
-    setStatus: function (id, status) {
-      return A.client().rpc('update_navigator_request', { p_request: id, p_status: status }).then(function (res) {
-        if (res.error) throw res.error;
-      });
-    },
-    reassign: function (id, navigatorId) {
-      return A.client().rpc('assign_navigator_request', { p_request: id, p_navigator: navigatorId || null }).then(function (res) {
-        if (res.error) throw res.error;
-      });
-    }
-  };
+  function logOutcome(id, outcome) {
+    return A.client().rpc('log_navigator_call', { p_request: id, p_outcome: outcome }).then(function (res) {
+      if (res.error) throw res.error;
+    });
+  }
 
-  function render(list) {
+  function reassign(id, navigatorId) {
+    return A.client().rpc('assign_navigator_request', { p_request: id, p_navigator: navigatorId || null }).then(function (res) {
+      if (res.error) throw res.error;
+    });
+  }
+
+  function renderTabs(rows) {
+    var box = $('[data-tabs]');
+    box.innerHTML = '';
+    TABS.forEach(function (t) {
+      var count = rows.filter(function (r) { return O.tabFor(r.status) === t[0]; }).length;
+      var btn = h('button', {
+        class: 'btn btn-sm ' + (state.tab === t[0] ? 'btn-primary' : 'btn-ghost'),
+        type: 'button',
+        'aria-pressed': state.tab === t[0] ? 'true' : 'false',
+        text: t[1] + ' (' + count + ')'
+      });
+      btn.addEventListener('click', function () { state.tab = t[0]; render(); });
+      box.appendChild(btn);
+    });
+  }
+
+  function card(r) {
+    var isStaff = r.source === 'staff';
+    var who = isStaff ? 'Staff request' : 'Youth request';
+    var meta = [];
+    if (isStaff) {
+      if (r.org_name) meta.push('From ' + r.org_name);
+      if (r.need) meta.push('Need: ' + r.need);
+    } else {
+      meta.push(AGE[r.age_range] || r.age_range);
+    }
+    meta.push('Reach by ' + (TYPE[r.contact_type] || r.contact_type) + ': ' + r.contact);
+    if (r.attempts) meta.push('Calls tried: ' + r.attempts);
+    if (r.last_outcome) meta.push('Last call: ' + O.outcomeLabel(r.last_outcome));
+
+    var kids = [
+      h('div', { class: 'muted', text: who + ' · requested ' + r.created_at.slice(0, 10) }),
+      h('h3', { text: r.first_name }),
+      h('p', { style: 'margin:0;font-size:16px', text: meta.join(' · ') })
+    ];
+
+    var actions = h('div', { class: 'row', style: 'gap:8px;flex-wrap:wrap;margin-top:6px' });
+    var digits = String(r.contact || '').replace(/[^\d+]/g, '');
+    if (r.contact_type !== 'email' && digits) {
+      actions.appendChild(h('a', { class: 'btn btn-primary btn-sm', href: 'tel:' + digits, text: 'Call now' }));
+    } else if (r.contact_type === 'email') {
+      actions.appendChild(h('a', { class: 'btn btn-primary btn-sm', href: 'mailto:' + r.contact, text: 'Email' }));
+    }
+    OUTCOMES.forEach(function (o) {
+      if (o[0] === 'closed' && r.status === 'closed') return;
+      var b = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: o[1] });
+      b.addEventListener('click', function () {
+        b.disabled = true;
+        logOutcome(r.id, o[0]).then(function () {
+          say(o[0] === 'closed' ? 'Request closed.' : 'Saved: ' + o[1] + '.', false);
+          return refresh();
+        }, function (err) { say(friendly(err), true); }).then(function () { b.disabled = false; });
+      });
+      actions.appendChild(b);
+    });
+    kids.push(actions);
+
+    if (state.isAdmin) {
+      var pick = h('select', { class: 'field', 'aria-label': 'Assign to navigator' });
+      pick.appendChild(h('option', { value: '', text: 'Unassigned' }));
+      state.navigators.forEach(function (n) {
+        var opt = h('option', { value: n.id, text: (n.first_name || 'Navigator') + (n.last_name ? ' ' + n.last_name : '') });
+        if (n.id === r.assigned_to) opt.selected = true;
+        pick.appendChild(opt);
+      });
+      var go = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Reassign' });
+      go.addEventListener('click', function () {
+        go.disabled = true;
+        reassign(r.id, pick.value).then(function () { say('Reassigned.', false); return refresh(); },
+          function (err) { say(friendly(err), true); }).then(function () { go.disabled = false; });
+      });
+      kids.push(h('div', { class: 'row', style: 'gap:8px;margin-top:6px' }, [pick, go]));
+    }
+
+    return h('div', { class: 'card' }, kids);
+  }
+
+  function render() {
+    renderTabs(state.rows);
     var box = $('[data-queue]');
     box.innerHTML = '';
-    if (!list.length) {
-      box.appendChild(h('div', { class: 'card muted', text: 'No requests assigned to you right now.' }));
+    var shown = state.rows.filter(function (r) { return O.tabFor(r.status) === state.tab; });
+    if (!shown.length) {
+      var empty = { to_call: 'Nobody waiting to be called right now.', in_progress: 'No calls in progress.', closed: 'No closed requests yet.' };
+      box.appendChild(h('div', { class: 'card muted', text: empty[state.tab] }));
       return;
     }
-    list.forEach(function (r) {
-      var statusSel = h('select', { class: 'field', 'aria-label': 'Status' });
-      // 'new' is set by the system only; navigators choose from these.
-      STATUSES.forEach(function (v) {
-        var o = h('option', { value: v, text: v });
-        if (v === r.status) o.selected = true;
-        statusSel.appendChild(o);
-      });
-      var save = h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: 'Save status' });
-      save.addEventListener('click', function () {
-        save.disabled = true;
-        NAVQ.setStatus(r.id, statusSel.value).then(function () {
-          say('Saved.', false);
-          return load();
-        }, function (err) { say(friendly(err), true); }).then(function () { save.disabled = false; });
-      });
+    shown.forEach(function (r) { box.appendChild(card(r)); });
+  }
 
-      var kids = [
-        h('h3', { text: r.first_name + ' · ' + (AGE[r.age_range] || r.age_range) }),
-        h('p', { class: 'muted', text: 'Reach by ' + (TYPE[r.contact_type] || r.contact_type) + ': ' + r.contact + ' · requested ' + r.created_at.slice(0, 10) + ' · status ' + r.status }),
-        h('div', { style: 'display:grid;gap:10px;max-width:520px' }, [h('label', { text: 'Status' }), statusSel, h('div', { class: 'row' }, [save])])
-      ];
-
-      if (state.isAdmin) {
-        var pick = h('select', { class: 'field', 'aria-label': 'Assign to navigator' });
-        pick.appendChild(h('option', { value: '', text: 'Unassigned' }));
-        state.navigators.forEach(function (n) {
-          var o = h('option', { value: n.id, text: (n.first_name || 'Navigator') + (n.last_name ? ' ' + n.last_name : '') });
-          if (n.id === r.assigned_to) o.selected = true;
-          pick.appendChild(o);
-        });
-        var reassign = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Reassign' });
-        reassign.addEventListener('click', function () {
-          reassign.disabled = true;
-          NAVQ.reassign(r.id, pick.value).then(function () {
-            say('Reassigned.', false);
-            return load();
-          }, function (err) { say(friendly(err), true); }).then(function () { reassign.disabled = false; });
-        });
-        kids.push(h('div', { style: 'display:grid;gap:10px;max-width:520px' }, [h('label', { text: 'Assigned to' }), pick, h('div', { class: 'row' }, [reassign])]));
-      }
-
-      box.appendChild(h('div', { class: 'card' }, kids));
+  function refresh() {
+    return list().then(function (rows) {
+      state.rows = rows;
+      render();
     });
   }
 
@@ -124,11 +168,11 @@
     return A.client().from('profiles').select('accepting_requests').eq('id', userId).single().then(function (res) {
       if (res.error) throw res.error;
       var accepting = !!res.data.accepting_requests;
-      var card = $('[data-availability]');
+      var panel = $('[data-availability]');
       var btn = $('[data-availability-btn]');
-      card.hidden = false;
+      panel.hidden = false;
       $('[data-availability-text]').textContent = accepting
-        ? 'You are accepting new requests. New youth requests come to you in turn.'
+        ? 'You are accepting new requests. New requests come to you in turn.'
         : 'New requests are paused. You will not be given new requests until you resume.';
       btn.textContent = accepting ? 'Pause new requests' : 'Resume new requests';
       btn.onclick = function () {
@@ -152,7 +196,7 @@
         if (role !== 'navigator' && role !== 'admin') { show('denied'); return null; }
         state.isAdmin = role === 'admin';
         show('app');
-        var tasks = [load()];
+        var tasks = [refresh()];
         if (role === 'navigator') tasks.push(loadAvailability(s.user.id));
         if (state.isAdmin) {
           tasks.push(A.client().rpc('list_navigators').then(function (n) {

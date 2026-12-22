@@ -66,7 +66,8 @@
       ];
       if (profile.role === 'partner_staff' || profile.role === 'org_admin') items.push(['My events', 'events-manage.html']);
       if (profile.role === 'partner_staff' || profile.role === 'org_admin') items.push(['Incoming referrals', 'referrals-incoming.html']);
-      if (profile.role === 'navigator' || profile.role === 'admin') items.push(['Navigator queue', 'navigator-queue.html']);
+      if (profile.role === 'navigator' || profile.role === 'admin') items.push(['My caseload', 'navigator-queue.html']);
+      if (['case_manager', 'school_social_worker', 'counselor', 'org_admin'].indexOf(profile.role) !== -1) items.push(['Talk to a navigator', 'refer-to-navigator.html']);
       if (profile.role === 'customer_success' || profile.role === 'admin') items.push(['Partner onboarding', 'customer-success.html']);
       items.push(['Staff help', 'staff-help.html']);
       if (profile.role === 'admin') items.push(['Review events', 'review-events.html']);

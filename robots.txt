@@ -10,6 +10,7 @@ Disallow: /referrals-incoming.html
 Disallow: /navigator-queue.html
 Disallow: /customer-success.html
 Disallow: /admin-users.html
+Disallow: /refer-to-navigator.html
 Disallow: /review-events.html
 Disallow: /my-resources.html
 Disallow: /a2ui-test.html

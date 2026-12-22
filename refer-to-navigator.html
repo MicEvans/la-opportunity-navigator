@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to a navigator – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">For staff</span>
+      <h1>Talk to a navigator</h1>
+      <p class="lead">Ask a navigator about a referral for a young person you work with. A navigator will call you back at the number you give. Share only a first name and the need. Don't add a last name, date of birth, or other personal details.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="denied" hidden>
+    <div class="wrap"><div class="notice">This page is for case managers, counselors, school social workers, and organization admins.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap" style="display:grid;gap:22px;max-width:760px">
+      <div class="notice" data-msg-box role="status" hidden></div>
+
+      <form class="card" data-form="ask" novalidate style="display:grid;gap:12px">
+        <h2 style="font-size:24px;margin:0">Ask a navigator</h2>
+        <label for="ask-first">Young person's first name</label>
+        <input id="ask-first" class="field" type="text" maxlength="60" required>
+        <label for="ask-need">What do they need?</label>
+        <select id="ask-need" class="field">
+          <option>Food</option><option>Housing</option><option>Mental health</option>
+          <option>Transportation</option><option>Workforce</option><option selected>Other</option>
+        </select>
+        <label for="ask-phone">Your callback number</label>
+        <input id="ask-phone" class="field" type="tel" maxlength="30" autocomplete="tel" required>
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Ask a navigator</button>
+      </form>
+
+      <div>
+        <h2 style="font-size:22px">My requests</h2>
+        <div data-my-requests style="display:grid;gap:12px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/staff-request.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
+</body>
+</html>
