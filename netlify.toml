@@ -18,15 +18,16 @@
   [headers.values]
     Cache-Control = "no-cache"
 
+# Stylesheets and scripts: browsers check for a newer copy on each visit (no stale menus or forms).
 [[headers]]
   for = "/*.css"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "no-cache"
 
 [[headers]]
   for = "/img/*"
