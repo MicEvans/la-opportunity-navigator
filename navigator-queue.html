@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigator queue – Dreamfree Navigator</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="demo-banner" role="status">DEMO: Test data only. Requests are shared with the navigator assigned to them.</div>
+
+<div id="site-header"></div>
+
+<main id="main">
+  <section style="padding-bottom:12px">
+    <div class="wrap">
+      <span class="eyebrow">Navigators</span>
+      <h1>Navigator queue</h1>
+      <p class="lead">Youth who asked for a Navigator. Contact them using the method they chose. Under 18, keep notes to a minimum and do not add details we have not been cleared to hold.</p>
+    </div>
+  </section>
+
+  <section data-panel="signedout" hidden>
+    <div class="wrap"><div class="card"><h2>Sign in first</h2><a class="btn btn-primary" href="account.html">Go to sign in</a></div></div>
+  </section>
+
+  <section data-panel="denied" hidden>
+    <div class="wrap"><div class="notice">This page is for Dreamfree navigators and the platform owner.</div></div>
+  </section>
+
+  <section data-panel="app" hidden>
+    <div class="wrap">
+      <div class="notice" data-msg-box role="status" hidden style="margin-bottom:16px"></div>
+      <div data-queue style="display:grid;gap:14px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/nav-account.js"></script>
+<script src="js/records.js"></script>
+<script src="js/navigator-queue.js"></script>
+<script src="js/site-lib.js"></script>
+<script src="js/site-header.js"></script>
+</body>
+</html>

@@ -207,10 +207,62 @@
           <p class="status" style="margin:10px 0 0"><span class="dot" aria-hidden="true"></span> Navigators available Mon–Fri, 9am–5pm</p>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px">
-          <a class="btn btn-primary" href="#text">Ask for a Navigator</a>
+          <a class="btn btn-primary" href="#ask-navigator">Ask for a Navigator</a>
           <small class="muted">After hours? We'll text you the next morning.</small>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ASK FOR A NAVIGATOR: youth request form (privacy notice in the form) -->
+  <section id="ask-navigator" aria-labelledby="ask-h">
+    <div class="wrap">
+      <span class="eyebrow">Ask for a Navigator</span>
+      <h2 id="ask-h" style="font-size:28px">Tell us how to reach you</h2>
+      <p class="muted" style="max-width:620px">A Navigator will contact you to help find services. This form is not for emergencies. If you are in danger or thinking about hurting yourself, call or text <strong>988</strong>, or call <strong>911</strong>.</p>
+
+      <form class="card" data-navigator-form novalidate style="display:grid;gap:14px;max-width:620px">
+        <label for="nr-first">First name</label>
+        <input id="nr-first" class="field" type="text" maxlength="60" autocomplete="given-name" required>
+
+        <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
+          <legend style="font-weight:700;margin-bottom:6px">Your age</legend>
+          <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="radio" name="nr-age" value="under_18" style="width:20px;height:20px"> Under 18</label>
+          <label style="display:flex;gap:10px;align-items:center;font-size:16px"><input type="radio" name="nr-age" value="18_24" style="width:20px;height:20px"> 18 to 24</label>
+        </fieldset>
+
+        <label for="nr-type">How should we reach you?</label>
+        <select id="nr-type" class="field">
+          <option value="text">Text message</option>
+          <option value="phone">Phone call</option>
+          <option value="email">Email</option>
+        </select>
+
+        <label for="nr-contact">Phone number or email address</label>
+        <input id="nr-contact" class="field" type="text" maxlength="200" autocomplete="tel" required>
+
+        <p class="notice" data-minor-note hidden>If you are under 18, we only keep your first name and how to reach you. A Navigator will explain next steps.</p>
+
+        <details>
+          <summary style="cursor:pointer;font-weight:700">Privacy notice</summary>
+          <div style="display:grid;gap:10px;margin-top:10px;font-size:16px">
+            <p><strong>Before you send:</strong> A Navigator is a real person from Dreamfree Navigator. They will help you find services. We ask only for what we need to contact you.</p>
+            <p><strong>What we ask for:</strong> your first name, how you want us to reach you (text, phone, or email) and the number or address, and your age range.</p>
+            <p><strong>If you are under 18:</strong> we only keep your first name and how to reach you. We won't keep anything else unless your school or agency has agreed to share your information with us.</p>
+            <p><strong>Who sees your information:</strong> only one Dreamfree Navigator sees your request at a time. We do not sell your information or share it with advertisers. If you agree to work with a Navigator, they may keep notes and may share a referral with a program you choose.</p>
+            <p><strong>How long we keep it:</strong> we delete requests that don't turn into services within 90 days.</p>
+            <p><strong>Your choices:</strong> you can ask us to delete your information at any time. Email <a href="mailto:support@dreamfreenow.com">support@dreamfreenow.com</a> and we will delete it.</p>
+          </div>
+        </details>
+
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:16px">
+          <input id="nr-ok" type="checkbox" style="width:20px;height:20px;margin-top:3px" required>
+          <span>I have read the privacy notice. I agree that a Dreamfree Navigator may contact me.</span>
+        </label>
+
+        <button class="btn btn-primary" type="submit" style="justify-self:start">Ask for a Navigator</button>
+        <p class="notice" data-navigator-msg role="status" hidden></p>
+      </form>
     </div>
   </section>
 
@@ -307,5 +359,6 @@
 </script><script src="js/chat.js"></script>
 <script src="js/method.js"></script>
 <script src="js/waitlist.js"></script>
+<script src="js/navigator-request.js"></script>
 </body>
 </html>
